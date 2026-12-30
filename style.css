@@ -1,0 +1,272 @@
+/* =========================================================
+   [1. 기본 초기화 & 공통 스타일]
+   - html font-size: 10px 기준 (1rem = 10px)
+   - 배경은 연회색 점 패턴(#d8dee9)으로 구성됨
+   ========================================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 10px; }
+body {
+  font-family: 'NanumSquareNeo', 'Malgun Gothic', sans-serif;
+  font-size: 18px; line-height: 1.75; letter-spacing: -0.02em; color: #000;
+  background-color: #f9fafc;
+  background-image: radial-gradient(#d8dee9 1px, transparent 1px);
+  background-size: 18px 18px; overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* 부유(둥둥 떠 있는) 애니메이션 — 요약 바 좌측 아이콘에 사용 */
+.img-move { animation: imgMove 2.5s ease-in-out infinite alternate; will-change: transform; }
+@keyframes imgMove { 0% { transform: translateY(-8px); } 100% { transform: translateY(8px); } }
+
+/* =========================================================
+   [2. 헤더 & PC 드롭다운 내비게이션]
+   - 기본 상태: 투명 배경 + 중앙 로고
+   - 스크롤 상태(.scrolled): 남색 반투명 배경 + 좌측 로고 + 우측 메뉴 노출
+   ========================================================= */
+header {
+  position: fixed; top: 0; left: 0; width: 100%; height: 95px;
+  background-color: transparent; transition: background-color 0.4s ease, box-shadow 0.4s ease; z-index: 1000;
+}
+header .main {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  transition: all 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); z-index: 100;
+}
+header .main a {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 28px; color: #14284b; white-space: nowrap;
+}
+header .main .vol-badge {
+  font-size: 13px; font-weight: 500; background: #14284b; color: #fff; padding: 3px 10px; border-radius: 20px;
+}
+header nav.nav {
+  max-width: 1520px; margin: 0 auto; height: 95px; opacity: 0; visibility: hidden;
+  transform: translateY(-10px); transition: all 0.4s ease;
+}
+header nav > ul { display: flex; height: 95px; justify-content: flex-end; align-items: center; padding-right: 4%; }
+header nav > ul > li { position: relative; width: 190px; height: 95px; text-align: center; }
+
+/* 메뉴 마우스 오버 시 흰색 탭 배경 */
+header nav > ul > li::before {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0%; background: #fff;
+  border: 1px solid #8d8d8d; border-bottom: 0; border-radius: 10px 10px 0 0; z-index: 0; opacity: 0;
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+header nav > ul > li:hover::before { height: 92%; opacity: 1; }
+header nav > ul > li > a {
+  position: relative; z-index: 10; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 20px; color: #fff; transition: color 0.3s;
+}
+header nav > ul > li:hover > a { color: #000 !important; }
+
+/* 서브메뉴 드롭다운 */
+header nav > ul > li > ul { position: relative; z-index: 10; background: #fff; border-radius: 0 0 10px 10px; overflow: hidden; }
+header nav > ul > li:hover > ul { border: 1px solid #8d8d8d; }
+header nav > ul > li > ul > li { height: 0; overflow: hidden; transition: height 0.3s ease; }
+header nav > ul > li:hover > ul > li { height: 46px; }
+header nav > ul > li > ul > li > a {
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  font-family: 'Paperlogy', sans-serif; font-size: 16px; color: #222;
+}
+/* 서브메뉴 호버 시 노란색 형광펜 밑줄 효과 */
+header nav > ul > li > ul > li > a span {
+  padding: 0 8px; background-image: linear-gradient(#fffd7c, #fffd7c); background-repeat: no-repeat;
+  background-position: 0% 85%; background-size: 0% 70%; transition: background-size 0.35s ease;
+}
+header nav > ul > li > ul > li:hover > a span { background-size: 100% 70%; color: #2c72dc; }
+
+/* 스크롤 내려갔을 때 헤더 스타일 */
+header.scrolled { background-color: rgba(20, 72, 132, 0.94); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+header.scrolled .main { left: 5%; transform: translate(0, -50%); }
+header.scrolled .main a { color: #fff; font-size: 24px; }
+header.scrolled .main .vol-badge { background: rgba(255,255,255,0.2); }
+header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* =========================================================
+   [3. 모바일 햄버거 버튼 & 전체화면 메뉴 오버레이]
+   ========================================================= */
+.global-menu-toggle {
+  display: none; position: fixed; top: 0; right: 0; width: 60px; height: 60px; background: #102a49;
+  border: none; flex-direction: column; align-items: center; justify-content: center; gap: 7px; cursor: pointer; z-index: 1100;
+}
+.global-menu-toggle span { display: block; width: 30px; height: 3px; background: #fff; border-radius: 2px; }
+
+.fullmenu-overlay {
+  position: fixed; inset: 0; background: rgba(20, 20, 80, 0.96);
+  transform: translateY(-100%); opacity: 0; transition: transform 0.45s ease, opacity 0.45s ease;
+  pointer-events: none; z-index: 9999; overflow-y: auto; padding: 80px 24px 40px;
+}
+.fullmenu-overlay.active { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.fullmenu-close { position: absolute; top: 28px; right: 28px; width: 36px; height: 36px; background: none; border: none; cursor: pointer; }
+.fullmenu-close span { position: absolute; top: 50%; left: 50%; width: 32px; height: 4px; background: #fff; }
+.fullmenu-close span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+.fullmenu-close span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }
+.fullmenu-grid { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.fullmenu-col h3 { font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 22px; color: #fcffb5; border-bottom: 1px solid #fff; padding-bottom: 8px; margin-bottom: 18px; }
+.fullmenu-col a { display: block; padding: 8px 10px; border-radius: 4px; font-family: 'Paperlogy', sans-serif; font-size: 16px; color: #e2e8f0; }
+.fullmenu-col a:hover { background: #fff; color: #1a1a40; }
+
+/* =========================================================
+   [4. 메인 비주얼 슬라이더 (Swiper)]
+   - 각 슬라이드 배경 그라데이션은 .bg-cover-0 ~ .bg-cover-3에서 수정하세요.
+   ========================================================= */
+.swiper-container.main-slider {
+  position: relative; width: 88%; max-width: 1520px; aspect-ratio: 21 / 10; margin: 95px auto 0;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(20, 40, 75, 0.14);
+}
+.main-slider .swiper-slide { position: relative; overflow: hidden; }
+.main-slider .swiper-slide::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 55%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 100%); z-index: 1; pointer-events: none;
+}
+.main-slider .swiper-slide:first-child::after { display: none; }
+.slide-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+
+.bg-cover-0 { background: linear-gradient(135deg, #cde7dc 0%, #e4f2ec 50%, #c1e0d3 100%); }
+.bg-cover-1 { background: linear-gradient(135deg, #0b4f3f 0%, #168a68 55%, #1e293b 100%); }
+.bg-cover-2 { background: linear-gradient(135deg, #102542 0%, #1d4ed8 55%, #0f172a 100%); }
+.bg-cover-3 { background: linear-gradient(135deg, #5c2a1d 0%, #b45309 55%, #1f2937 100%); }
+
+/* 첫 번째 슬라이드 중앙 타이틀 박스 */
+.cover-intro-box { position: relative; z-index: 3; text-align: center; border: 4px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.55); backdrop-filter: blur(6px); padding: 55px 90px; border-radius: 4px; }
+.cover-intro-box .sub { font-family: 'Paperlogy', sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0.25em; color: #3b5249; margin-bottom: 12px; }
+.cover-intro-box h1 { font-family: 'Paperlogy', sans-serif; font-size: 68px; font-weight: 700; letter-spacing: 0.08em; color: #2b303a; line-height: 1.1; }
+.cover-intro-box .author { margin-top: 18px; font-family: 'Paperlogy', sans-serif; font-size: 20px; color: #3b5249; font-weight: 500; }
+
+/* 슬라이드 좌측 하단 텍스트 및 버튼 */
+.main-slider .swiper-slide .content { position: absolute; z-index: 10; left: 60px; bottom: 42px; width: 75%; color: #fff; text-align: left; }
+.main-slider .swiper-slide .content .title { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.22; margin-bottom: 18px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); }
+.cover_btn p span { display: inline-flex; align-items: center; height: 48px; padding: 0 10px; font-size: 19px; font-family: 'Paperlogy', sans-serif; font-weight: 500; color: #fff; border-radius: 3px; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+.cover_btn p span::after { content: ''; display: block; width: 60px; height: 1px; background: #fff; margin-left: 12px; transition: all 0.3s ease; }
+.cover_btn p span:hover { width: 170px; background: #fff; color: #111; justify-content: center; padding: 0; }
+.cover_btn p span:hover::after { width: 0; margin-left: 0; opacity: 0; }
+
+/* 슬라이더 우측 원형 썸네일 */
+.cover-thumbs-wrapper { position: absolute; right: 3%; top: 50%; transform: translateY(-50%); z-index: 20; background-color: rgba(43, 49, 87, 0.9); padding: 13px 10px; border-radius: 12px; }
+.cover-thumbs { display: flex; flex-direction: column; gap: 10px; }
+.cover-thumb { border: 0; background: none; padding: 0; cursor: pointer; }
+.cover-thumb-circle { width: 82px; height: 82px; border-radius: 50%; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 13px; color: #fff; filter: brightness(0.55); transition: 0.25s ease; }
+.cover-thumb.is-active .cover-thumb-circle, .cover-thumb:hover .cover-thumb-circle { border-color: #fff; filter: brightness(1); transform: scale(1.04); }
+
+/* =========================================================
+   [5. 섹션 공통 래퍼 & 타이틀]
+   ========================================================= */
+.wrapper_menu { width: 88%; max-width: 1420px; margin: 0 auto; }
+.section_title { text-align: center; margin-bottom: 32px; }
+.section_title .sec-badge { display: inline-block; font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.14em; color: #565092; margin-bottom: 6px; }
+.section_title p { font-size: 34px; font-family: 'Paperlogy', sans-serif; font-weight: 600; color: #55587c; line-height: 1.3; }
+.highlight-box { position: relative; z-index: 1; padding: 0 8px; }
+.highlight-box::after { content: ""; display: block; position: absolute; width: 105%; height: 42%; bottom: 2px; left: 50%; transform: translateX(-50%); background-color: #fff8b9; z-index: -1; }
+
+/* =========================================================
+   [6. 섹션 01 & 03: 수평 확장 아코디언 카드 (.exp-cards)]
+   - 호버한 카드만 flex: 1.4로 넓어지고 나머지는 0.6으로 줄어듭니다.
+   ========================================================= */
+.section1 { padding: 75px 0 30px; }
+.exp-cards { display: flex; gap: 25px; height: 410px; }
+.exp-card { flex: 1 1 0; display: flex; flex-direction: row; border-radius: 6px; overflow: hidden; background-color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.06); cursor: pointer; transition: flex 0.35s ease, box-shadow 0.35s ease; }
+.exp-card-media { position: relative; width: 100%; height: 100%; transition: width 0.35s ease; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; color: #fff; }
+.exp-card-media .mock-ui { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 18px; backdrop-filter: blur(4px); }
+.exp-card-media .mock-ui .url-bar { font-size: 12px; opacity: 0.85; margin-bottom: 8px; font-family: monospace; }
+.exp-card-media .mock-ui .brand-name { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 22px; }
+.exp-card-media .exp-media-title { position: absolute; left: 14px; bottom: 14px; z-index: 3; font-family: 'Paperlogy', sans-serif; font-weight: 500; padding: 5px 12px; border-radius: 4px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 20px; }
+
+.exp-card-body { width: 0; max-width: 0; flex: 0 0 auto; opacity: 0; overflow: hidden; background-color: #fff; display: flex; flex-direction: column; transition: width 0.35s ease, max-width 0.35s ease, opacity 0.2s ease; }
+.exp-card-inner { opacity: 0; padding: 26px 28px 22px; display: flex; flex-direction: column; flex: 1; transition: opacity 0.25s ease; }
+.exp-card-tag { display: inline-block; padding: 4px 10px; font-size: 15px; font-family: 'Paperlogy', sans-serif; font-weight: 500; border-radius: 3px; background-color: #565092; color: #fff; align-self: flex-start; margin-bottom: 14px; }
+.exp-card-title { font-size: 26px; font-family: 'Paperlogy', sans-serif; font-weight: 600; line-height: 1.28; margin-bottom: 16px; color: #222; }
+.exp-card-text { font-size: 16px; line-height: 1.62; color: #555; border-top: 1px dashed #afafaf; padding-top: 14px; margin-bottom: 16px; word-break: keep-all; }
+.exp-card-link { font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 16px; color: #000; display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 4px; border: 1px solid #e23d4e; background: #fff; transition: 0.3s ease; margin-top: auto; align-self: flex-start; }
+.exp-card-link:hover { background-color: #e23d4e; color: #fff; }
+
+.exp-cards:hover .exp-card { flex: 0.6; }
+.exp-cards:hover .exp-card:hover { flex: 1.4; box-shadow: 0 14px 32px rgba(0,0,0,0.12); }
+.exp-cards:hover .exp-card:hover .exp-card-media { width: 40%; }
+.exp-cards:hover .exp-card:hover .exp-card-body { width: 60%; max-width: 60%; opacity: 1; border-left: 1px solid #eee; }
+.exp-cards:hover .exp-card:hover .exp-card-inner { opacity: 1; transition-delay: 0.3s; }
+
+/* =========================================================
+   [7. 섹션 02(다크) & 섹션 04(화이트): 롤업 카드 (.health-card)]
+   ========================================================= */
+.section2 { margin-top: 70px; padding: 75px 0 85px; background: linear-gradient(135deg, #1d2647 0%, #2b3563 100%); }
+.section2 .section_title .sec-badge { color: #a5b4fc; }
+.section2 .section_title p { color: #fff; }
+
+.static-card-list { display: flex; justify-content: space-between; gap: 25px; width: 100%; }
+.health-card { position: relative; flex: 1; height: 370px; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,0.14); cursor: pointer; background: #111; }
+.health-card-img { width: 100%; height: 100%; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; transition: transform 0.5s ease, filter 0.5s ease; }
+.health-card:hover .health-card-img { transform: scale(1.05); filter: brightness(0.65); }
+
+.health-card-text { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.72); padding: 16px 20px; overflow: hidden; max-height: 58px; transition: max-height 0.42s ease; }
+.health-card-title { font-size: 21px; font-family: 'Paperlogy', sans-serif; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.health-card-detail { margin-top: 16px; font-size: 16px; line-height: 1.58; color: #f1f5f9; opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; word-break: keep-all; }
+.health-card-footer { margin-top: 14px; }
+.health-card-footer .read-btn { display: inline-flex; align-items: center; padding: 6px 16px; font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 16px; border-radius: 3px; border: 1px solid #e23d4e; color: #e23d4e; background: #fff; transition: 0.2s; }
+.health-card-footer .read-btn:hover { background: #e23d4e; color: #fff; }
+.health-card:hover .health-card-text { max-height: 235px; }
+.health-card:hover .health-card-detail { opacity: 1; transform: translateY(0); }
+
+/* 섹션 04 화이트 변형 스타일 */
+.section3 { padding: 65px 0 80px; }
+.section3 .health-card-text { background: rgba(255, 255, 255, 0.96); border-top: 1px solid #ececec; }
+.section3 .health-card-title { color: #222; }
+.section3 .health-card-detail { color: #444; }
+
+/* 요약 바 & 전체 인덱스 표 */
+.archive-summary-bar { margin-top: 32px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 26px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+.archive-summary-left { display: flex; align-items: center; gap: 16px; }
+.archive-summary-left h4 { font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 20px; color: #1e293b; }
+.archive-summary-left p { font-size: 14px; color: #64748b; }
+.full-index-box { margin-top: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 24px; }
+.full-index-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 16px; color: #334155; }
+.full-index-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 24px; }
+.full-index-item { display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; border-radius: 4px; font-size: 14px; color: #334155; }
+.full-index-item:hover { background: #f8fafc; color: #2563eb; }
+.full-index-item .num { font-family: 'Paperlogy', sans-serif; font-weight: 600; color: #565092; margin-right: 8px; }
+.full-index-item .date { font-size: 12px; color: #94a3b8; }
+
+/* =========================================================
+   [8. 푸터 & TOP 이동 버튼]
+   ========================================================= */
+footer { background-color: #1c1a3f; color: #fff; padding: 42px 0; }
+.footer-inner { width: 88%; max-width: 1420px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.footer-logo { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 24px; margin-bottom: 6px; }
+.footer-copy { font-size: 14px; color: #cbd5e1; line-height: 1.6; }
+.footer-jump select { height: 44px; padding: 0 16px; border-radius: 4px; border: 0; background: #444172; color: #fff; font-family: 'NanumSquareNeo', sans-serif; font-size: 15px; cursor: pointer; }
+a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; border-radius: 50%; background: #144884; color: #fff; display: none; align-items: center; justify-content: center; font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.2); z-index: 900; }
+
+/* =========================================================
+   [9. 반응형 스타일 (900px 이하 모바일/태블릿)]
+   ========================================================= */
+@media screen and (max-width: 900px) {
+  header { height: 60px; }
+  header nav.nav { display: none !important; }
+  header.scrolled .global-menu-toggle { display: flex; }
+  header .main a { font-size: 20px; }
+  header.scrolled .main { left: 16px; }
+  .fullmenu-grid { grid-template-columns: 1fr; }
+  .swiper-container.main-slider { width: 94%; aspect-ratio: 16 / 10; margin-top: 68px; }
+  .cover-thumbs-wrapper { display: none; }
+  .cover-intro-box { padding: 24px 28px; }
+  .cover-intro-box h1 { font-size: 32px; }
+  .main-slider .swiper-slide .content { left: 20px; bottom: 18px; width: 90%; }
+  .main-slider .swiper-slide .content .title { font-size: 24px; margin-bottom: 8px; }
+  .wrapper_menu { width: 94%; }
+  .section_title p { font-size: 24px; }
+  .exp-cards { flex-wrap: wrap; gap: 10px; height: auto; }
+  .exp-card, .exp-cards:hover .exp-card, .exp-cards:hover .exp-card:hover { flex: 0 0 calc(50% - 5px) !important; width: calc(50% - 5px) !important; height: auto; aspect-ratio: 10 / 9; display: block; position: relative; }
+  .exp-card:nth-child(1), .exp-cards:hover .exp-card:nth-child(1) { flex: 0 0 100% !important; width: 100% !important; aspect-ratio: 20 / 9; }
+  .exp-card-media, .exp-cards:hover .exp-card:hover .exp-card-media { width: 100% !important; height: 100%; }
+  .exp-card-body { display: none !important; }
+  .exp-card-media .exp-media-title { left: 0; bottom: 0; width: 100%; border-radius: 0; text-align: center; font-size: 15px; padding: 7px 6px; }
+  .static-card-list { flex-wrap: wrap; gap: 10px; }
+  .static-card-list .health-card { flex: 0 0 calc(50% - 5px); width: calc(50% - 5px); height: auto; aspect-ratio: 10 / 9; }
+  .static-card-list .health-card:nth-of-type(1) { flex: 0 0 100%; width: 100%; aspect-ratio: 20 / 9; }
+  .health-card-text { max-height: 44px !important; padding: 10px 8px !important; text-align: center; }
+  .health-card-title { font-size: 15px; }
+  .health-card-detail { display: none !important; }
+  .archive-summary-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .full-index-list { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; gap: 18px; text-align: center; }
+}
