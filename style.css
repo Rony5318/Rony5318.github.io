@@ -480,7 +480,7 @@ a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; b
   header.scrolled .main,
   header.subpage-header .main { left: 16px; }
   .fullmenu-grid { grid-template-columns: 1fr; }
-  .swiper-container.main-slider { width: 94%; aspect-ratio: 16 / 10; margin-top: 68px; }
+  .swiper-container.main-slider { width: 94%; aspect-ratio: 720 / 850; margin-top: 68px; } /* v2: 모바일 헤드 콜라주(720×850) 비율에 맞춤 */
   .cover-thumbs-wrapper,
   .slider-nav-btn { display: none; }
   .cover-intro-box { padding: 22px 26px; }
