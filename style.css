@@ -156,9 +156,9 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .slide-bgimg img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
 .bg-cover-0 { background: linear-gradient(135deg, #cde7dc 0%, #e4f2ec 50%, #c1e0d3 100%); }
-.bg-cover-1 { background: linear-gradient(135deg, #0b4f3f 0%, #168a68 55%, #1e293b 100%); }
-.bg-cover-2 { background: linear-gradient(135deg, #102542 0%, #1d4ed8 55%, #0f172a 100%); }
-.bg-cover-3 { background: linear-gradient(135deg, #5c2a1d 0%, #b45309 55%, #1f2937 100%); }
+.bg-cover-1 { background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #0f172a 100%); } /* v2: 마이온코리아 톤 */
+.bg-cover-2 { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f172a 100%); } /* v2: 인포더 톤 */
+.bg-cover-3 { background: linear-gradient(135deg, #4338ca 0%, #312e81 55%, #0f172a 100%); } /* v2: DMU 톤 */
 
 /* 첫 번째 슬라이드 중앙 타이틀 박스 */
 .cover-intro-box { position: relative; z-index: 3; text-align: center; border: 4px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.68); backdrop-filter: blur(6px); padding: 55px 90px; border-radius: 4px; }
@@ -385,6 +385,89 @@ footer { background-color: #1c1a3f; color: #fff; padding: 42px 0; }
 .footer-copy a { text-decoration: underline; text-underline-offset: 2px; }
 .footer-jump select { height: 44px; padding: 0 16px; border-radius: 4px; border: 0; background: #444172; color: #fff; font-family: 'NanumSquareNeo', sans-serif; font-size: 15px; cursor: pointer; max-width: 100%; }
 a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; border-radius: 50%; background: #144884; color: #fff; display: none; align-items: center; justify-content: center; font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.2); z-index: 900; }
+
+/* =========================================================
+   [10. v2 3열×4세트 그리드 & 연도 배지 & 서브페이지 보강]
+   ========================================================= */
+.career-grid-section { padding: 64px 0 40px; }
+.career-grid-col-heads {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  margin-bottom: 14px; text-align: center;
+  font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 16px; color: #1e293b;
+}
+.career-grid-col-heads span {
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px;
+}
+.career-grid-v2 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+}
+.v2-card {
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(20, 40, 75, 0.05);
+  display: flex; flex-direction: column;
+}
+.v2-card-media {
+  position: relative; width: 100%; aspect-ratio: 16 / 10;
+  background: #0f172a; overflow: hidden; border: 0; padding: 0; display: block; cursor: pointer;
+}
+.v2-card-media picture,
+.v2-card-media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  transition: transform 0.35s ease;
+}
+.v2-card-media:hover img { transform: scale(1.04); }
+.v2-year-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  font-family: 'Paperlogy', sans-serif; font-size: 12px; font-weight: 700;
+  color: #fff; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.v2-year-badge.is-myon { background: #0f766e; }
+.v2-year-badge.is-infothe { background: #1d4ed8; }
+.v2-year-badge.is-dmu { background: #4338ca; }
+
+.v2-card-body {
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1;
+}
+.v2-card-company {
+  font-family: 'Paperlogy', sans-serif; font-size: 12px; font-weight: 600; color: #64748b;
+}
+.v2-card-title {
+  font-family: 'Paperlogy', sans-serif; font-size: 18px; font-weight: 600;
+  color: #1e293b; line-height: 1.32;
+}
+.v2-card-desc {
+  font-size: 14px; color: #475569; line-height: 1.55; word-break: keep-all;
+}
+.v2-card-actions {
+  margin-top: auto; padding-top: 8px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.v2-action-btn {
+  display: inline-flex; align-items: center; padding: 6px 14px;
+  font-family: 'Paperlogy', sans-serif; font-size: 13.5px; font-weight: 600;
+  border-radius: 4px; border: 1px solid #c81e32; background: #fff; color: #c81e32;
+  cursor: pointer; transition: 0.2s;
+}
+.v2-action-btn:hover { background: #c81e32; color: #fff; }
+.v2-archive-link {
+  font-family: 'Paperlogy', sans-serif; font-size: 13px; font-weight: 600; color: #144884;
+}
+.v2-archive-link:hover { text-decoration: underline; }
+
+/* myon.html 카드 액션 버튼 */
+.archive-card-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-card-actions .read-btn {
+  display: inline-flex; align-items: center; padding: 5px 12px;
+  font-family: 'Paperlogy', sans-serif; font-size: 13px; font-weight: 600;
+  border-radius: 4px; border: 1px solid #144884; color: #144884; background: #fff; cursor: pointer;
+}
+.archive-card-actions .read-btn:hover { background: #144884; color: #fff; }
+
+@media screen and (max-width: 900px) {
+  .career-grid-col-heads { display: none; }
+  .career-grid-v2 { grid-template-columns: 1fr; gap: 16px; }
+}
 
 /* =========================================================
    [9. 반응형 스타일 (900px 이하 모바일/태블릿)]
