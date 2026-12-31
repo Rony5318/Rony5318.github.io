@@ -252,7 +252,7 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .exp-card-body { width: 0; max-width: 0; flex: 0 0 auto; opacity: 0; overflow: hidden; background-color: #fff; display: flex; flex-direction: column; transition: width 0.35s ease, max-width 0.35s ease, opacity 0.2s ease; }
 .exp-card-inner { opacity: 0; padding: 20px 22px 18px; display: flex; flex-direction: column; flex: 1; transition: opacity 0.25s ease; overflow-y: auto; }
 .exp-card-tag { display: inline-block; padding: 3px 9px; font-size: 12.5px; font-family: 'Paperlogy', sans-serif; font-weight: 500; border-radius: 3px; background-color: #565092; color: #fff; align-self: flex-start; margin-bottom: 10px; }
-.exp-card-title { font-size: 24px; font-family: 'Paperlogy', sans-serif; font-weight: 700; line-height: 1.22; margin-bottom: 10px; color: #222; word-break: keep-all; }
+.exp-card-title { font-size: 28px; font-family: 'Paperlogy', sans-serif; font-weight: 700; line-height: 1.2; margin-bottom: 10px; color: #222; word-break: keep-all; }
 .exp-title-kicker { display: block; font-size: 12.5px; font-weight: 500; color: #222; margin-bottom: 3px; }
 .exp-card-text { font-size: 13.5px; line-height: 1.48; color: #475569; border-top: 1px dashed #afafaf; padding-top: 10px; margin-bottom: 12px; word-break: keep-all; }
 .exp-card-link { font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 13.5px; color: #0f172a; display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 4px; border: 1px solid #c81e32; background: #fff; transition: 0.3s ease; margin-top: auto; align-self: flex-start; cursor: pointer; }
@@ -282,7 +282,7 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .health-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.2) 55%, rgba(15,23,42,0.75) 100%); z-index: 1; pointer-events: none; }
 .card-media-caption { position: relative; z-index: 2; background: rgba(15,23,42,0.74); padding: 12px 15px; border-radius: 6px; }
 .card-kicker { font-family: 'Paperlogy', sans-serif; font-size: 11px; letter-spacing: 0.08em; opacity: 0.9; display: block; margin-bottom: 3px; }
-.card-heading { font-family: 'Paperlogy', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.24; word-break: keep-all; }
+.card-heading { font-family: 'Paperlogy', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.22; word-break: keep-all; }
 .card-heading-sub { display: block; font-size: 13px; font-weight: 500; opacity: 1; letter-spacing: 0.02em; margin-top: 3px; }
 .health-card:hover .health-card-img { transform: scale(1.04); filter: brightness(0.8); }
 
