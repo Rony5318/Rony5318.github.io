@@ -1,3 +1,4 @@
+/* style.css */
 /* =========================================================
    [1. 기본 초기화 & 공통 스타일]
    - html font-size: 10px 기준 (1rem = 10px)
@@ -15,6 +16,15 @@ body {
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
 img { max-width: 100%; display: block; }
+
+/* 접근성 포커스 링 */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
 
 /* 부유(둥둥 떠 있는) 애니메이션 — 요약 바 좌측 아이콘에 사용 */
 .img-move { animation: imgMove 2.5s ease-in-out infinite alternate; will-change: transform; }
@@ -41,11 +51,11 @@ header .main .vol-badge {
   font-size: 13px; font-weight: 500; background: #14284b; color: #fff; padding: 3px 10px; border-radius: 20px;
 }
 header nav.nav {
-  max-width: 1520px; margin: 0 auto; height: 95px; opacity: 0; visibility: hidden;
+  max-width: 1560px; margin: 0 auto; height: 95px; opacity: 0; visibility: hidden;
   transform: translateY(-10px); transition: all 0.4s ease;
 }
-header nav > ul { display: flex; height: 95px; justify-content: flex-end; align-items: center; padding-right: 4%; }
-header nav > ul > li { position: relative; width: 190px; height: 95px; text-align: center; }
+header nav > ul { display: flex; height: 95px; justify-content: flex-end; align-items: center; padding-right: 3%; }
+header nav > ul > li { position: relative; width: 176px; height: 95px; text-align: center; }
 
 /* 메뉴 마우스 오버 시 흰색 탭 배경 */
 header nav > ul > li::before {
@@ -53,35 +63,49 @@ header nav > ul > li::before {
   border: 1px solid #8d8d8d; border-bottom: 0; border-radius: 10px 10px 0 0; z-index: 0; opacity: 0;
   transition: height 0.3s ease, opacity 0.3s ease;
 }
-header nav > ul > li:hover::before { height: 92%; opacity: 1; }
+header nav > ul > li:hover::before,
+header nav > ul > li:focus-within::before { height: 92%; opacity: 1; }
 header nav > ul > li > a {
   position: relative; z-index: 10; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-  font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 20px; color: #fff; transition: color 0.3s;
+  font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 19px; color: #fff; transition: color 0.3s;
 }
-header nav > ul > li:hover > a { color: #000 !important; }
+header nav > ul > li:hover > a,
+header nav > ul > li:focus-within > a { color: #000 !important; }
+header nav > ul > li > a.is-current-page { color: #fffd7c; text-decoration: underline; text-underline-offset: 6px; }
 
 /* 서브메뉴 드롭다운 */
 header nav > ul > li > ul { position: relative; z-index: 10; background: #fff; border-radius: 0 0 10px 10px; overflow: hidden; }
-header nav > ul > li:hover > ul { border: 1px solid #8d8d8d; }
+header nav > ul > li:hover > ul,
+header nav > ul > li:focus-within > ul { border: 1px solid #8d8d8d; }
 header nav > ul > li > ul > li { height: 0; overflow: hidden; transition: height 0.3s ease; }
-header nav > ul > li:hover > ul > li { height: 46px; }
-header nav > ul > li > ul > li > a {
-  display: flex; align-items: center; justify-content: center; height: 100%;
-  font-family: 'Paperlogy', sans-serif; font-size: 16px; color: #222;
+header nav > ul > li:hover > ul > li,
+header nav > ul > li:focus-within > ul > li { height: 46px; }
+header nav > ul > li > ul > li > a,
+header nav > ul > li > ul > li > button.nav-lightbox-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  font-family: 'Paperlogy', sans-serif; font-size: 15px; color: #222; background: transparent; border: 0; cursor: pointer;
 }
-/* 서브메뉴 호버 시 노란색 형광펜 밑줄 효과 */
-header nav > ul > li > ul > li > a span {
+header nav > ul > li > ul > li > a span,
+header nav > ul > li > ul > li > button.nav-lightbox-btn span {
   padding: 0 8px; background-image: linear-gradient(#fffd7c, #fffd7c); background-repeat: no-repeat;
   background-position: 0% 85%; background-size: 0% 70%; transition: background-size 0.35s ease;
 }
-header nav > ul > li > ul > li:hover > a span { background-size: 100% 70%; color: #2c72dc; }
+header nav > ul > li > ul > li:hover > a span,
+header nav > ul > li > ul > li:hover > button.nav-lightbox-btn span,
+header nav > ul > li > ul > li > a:focus-visible span,
+header nav > ul > li > ul > li > button.nav-lightbox-btn:focus-visible span { background-size: 100% 70%; color: #2c72dc; }
 
-/* 스크롤 내려갔을 때 헤더 스타일 */
-header.scrolled { background-color: rgba(20, 72, 132, 0.94); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
-header.scrolled .main { left: 5%; transform: translate(0, -50%); }
-header.scrolled .main a { color: #fff; font-size: 24px; }
-header.scrolled .main .vol-badge { background: rgba(255,255,255,0.2); }
-header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY(0); }
+/* 스크롤 내려갔거나 서브페이지(.subpage-header)일 때 헤더 스타일 */
+header.scrolled,
+header.subpage-header { background-color: rgba(20, 72, 132, 0.94); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+header.scrolled .main,
+header.subpage-header .main { left: 5%; transform: translate(0, -50%); }
+header.scrolled .main a,
+header.subpage-header .main a { color: #fff; font-size: 24px; }
+header.scrolled .main .vol-badge,
+header.subpage-header .main .vol-badge { background: rgba(255,255,255,0.2); }
+header.scrolled nav.nav,
+header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: translateY(0); }
 
 /* =========================================================
    [3. 모바일 햄버거 버튼 & 전체화면 메뉴 오버레이]
@@ -102,14 +126,20 @@ header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY
 .fullmenu-close span { position: absolute; top: 50%; left: 50%; width: 32px; height: 4px; background: #fff; }
 .fullmenu-close span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
 .fullmenu-close span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }
-.fullmenu-grid { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
-.fullmenu-col h3 { font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 22px; color: #fcffb5; border-bottom: 1px solid #fff; padding-bottom: 8px; margin-bottom: 18px; }
-.fullmenu-col a { display: block; padding: 8px 10px; border-radius: 4px; font-family: 'Paperlogy', sans-serif; font-size: 16px; color: #e2e8f0; }
-.fullmenu-col a:hover { background: #fff; color: #1a1a40; }
+.fullmenu-grid { max-width: 1180px; margin: 20px auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.fullmenu-col h3 { font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 21px; color: #fcffb5; border-bottom: 1px solid #fff; padding-bottom: 8px; margin-bottom: 16px; }
+.fullmenu-col h3.fullmenu-sub-heading { margin-top: 22px; }
+.fullmenu-col a,
+.fullmenu-col button.fullmenu-lightbox-btn {
+  display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 4px;
+  font-family: 'Paperlogy', sans-serif; font-size: 15px; color: #e2e8f0; background: transparent; border: 0; cursor: pointer;
+}
+.fullmenu-col a:hover,
+.fullmenu-col button.fullmenu-lightbox-btn:hover,
+.fullmenu-col a.is-current-page { background: #fff; color: #1a1a40; }
 
 /* =========================================================
-   [4. 메인 비주얼 슬라이더 (Swiper)]
-   - 각 슬라이드 배경 그라데이션은 .bg-cover-0 ~ .bg-cover-3에서 수정하세요.
+   [4. 메인 비주얼 슬라이더 (Swiper) & <picture> 배경]
    ========================================================= */
 .swiper-container.main-slider {
   position: relative; width: 88%; max-width: 1520px; aspect-ratio: 21 / 10; margin: 95px auto 0;
@@ -118,10 +148,12 @@ header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY
 .main-slider .swiper-slide { position: relative; overflow: hidden; }
 .main-slider .swiper-slide::after {
   content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 55%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 100%); z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%); z-index: 1; pointer-events: none;
 }
 .main-slider .swiper-slide:first-child::after { display: none; }
-.slide-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.slide-bgimg { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.slide-bgimg picture,
+.slide-bgimg img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
 .bg-cover-0 { background: linear-gradient(135deg, #cde7dc 0%, #e4f2ec 50%, #c1e0d3 100%); }
 .bg-cover-1 { background: linear-gradient(135deg, #0b4f3f 0%, #168a68 55%, #1e293b 100%); }
@@ -129,18 +161,30 @@ header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY
 .bg-cover-3 { background: linear-gradient(135deg, #5c2a1d 0%, #b45309 55%, #1f2937 100%); }
 
 /* 첫 번째 슬라이드 중앙 타이틀 박스 */
-.cover-intro-box { position: relative; z-index: 3; text-align: center; border: 4px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.55); backdrop-filter: blur(6px); padding: 55px 90px; border-radius: 4px; }
+.cover-intro-box { position: relative; z-index: 3; text-align: center; border: 4px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.68); backdrop-filter: blur(6px); padding: 55px 90px; border-radius: 4px; }
 .cover-intro-box .sub { font-family: 'Paperlogy', sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0.25em; color: #3b5249; margin-bottom: 12px; }
 .cover-intro-box h1 { font-family: 'Paperlogy', sans-serif; font-size: 68px; font-weight: 700; letter-spacing: 0.08em; color: #2b303a; line-height: 1.1; }
 .cover-intro-box .author { margin-top: 18px; font-family: 'Paperlogy', sans-serif; font-size: 20px; color: #3b5249; font-weight: 500; }
 
 /* 슬라이드 좌측 하단 텍스트 및 버튼 */
 .main-slider .swiper-slide .content { position: absolute; z-index: 10; left: 60px; bottom: 42px; width: 75%; color: #fff; text-align: left; }
-.main-slider .swiper-slide .content .title { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.22; margin-bottom: 18px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); }
-.cover_btn p span { display: inline-flex; align-items: center; height: 48px; padding: 0 10px; font-size: 19px; font-family: 'Paperlogy', sans-serif; font-weight: 500; color: #fff; border-radius: 3px; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+.main-slider .swiper-slide .content .title { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 50px; line-height: 1.22; margin-bottom: 18px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+.cover_btn { background: transparent; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.cover_btn p span { display: inline-flex; align-items: center; height: 48px; padding: 0 12px; font-size: 19px; font-family: 'Paperlogy', sans-serif; font-weight: 500; color: #fff; background: rgba(15, 23, 42, 0.55); border-radius: 3px; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
 .cover_btn p span::after { content: ''; display: block; width: 60px; height: 1px; background: #fff; margin-left: 12px; transition: all 0.3s ease; }
-.cover_btn p span:hover { width: 170px; background: #fff; color: #111; justify-content: center; padding: 0; }
+.cover_btn p span:hover { width: 220px; background: #fff; color: #111; justify-content: center; padding: 0; }
 .cover_btn p span:hover::after { width: 0; margin-left: 0; opacity: 0; }
+
+/* 슬라이더 이전/다음 접근성 버튼 */
+.slider-nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(20, 40, 75, 0.65); color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: background 0.25s ease;
+}
+.slider-nav-btn:hover { background: rgba(20, 40, 75, 0.92); }
+.slider-prev { left: 18px; }
+.slider-next { right: 144px; }
 
 /* 슬라이더 우측 원형 썸네일 */
 .cover-thumbs-wrapper { position: absolute; right: 3%; top: 50%; transform: translateY(-50%); z-index: 20; background-color: rgba(43, 49, 87, 0.9); padding: 13px 10px; border-radius: 12px; }
@@ -148,6 +192,19 @@ header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY
 .cover-thumb { border: 0; background: none; padding: 0; cursor: pointer; }
 .cover-thumb-circle { width: 82px; height: 82px; border-radius: 50%; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 13px; color: #fff; filter: brightness(0.55); transition: 0.25s ease; }
 .cover-thumb.is-active .cover-thumb-circle, .cover-thumb:hover .cover-thumb-circle { border-color: #fff; filter: brightness(1); transform: scale(1.04); }
+
+/* =========================================================
+   [4-B. 메인 상단 인트로 카피 (고민 → 해결 → 효과)]
+   ========================================================= */
+.intro-copy-section { padding: 52px 0 12px; }
+.intro-copy-head { text-align: center; margin-bottom: 24px; }
+.intro-copy-head .sec-badge { display: inline-block; font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.1em; color: #565092; margin-bottom: 6px; }
+.intro-copy-title { font-family: 'Paperlogy', sans-serif; font-size: 28px; font-weight: 600; color: #1e293b; line-height: 1.35; }
+.intro-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.intro-step-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 22px 24px; box-shadow: 0 6px 18px rgba(20, 40, 75, 0.05); }
+.intro-step-label { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 15px; color: #144884; margin-bottom: 10px; }
+.intro-step-card p { font-size: 15.5px; line-height: 1.68; color: #334155; word-break: keep-all; }
+.intro-step-card a { color: #144884; text-decoration: underline; text-underline-offset: 3px; }
 
 /* =========================================================
    [5. 섹션 공통 래퍼 & 타이틀]
@@ -161,24 +218,26 @@ header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY
 
 /* =========================================================
    [6. 섹션 01 & 03: 수평 확장 아코디언 카드 (.exp-cards)]
-   - 호버한 카드만 flex: 1.4로 넓어지고 나머지는 0.6으로 줄어듭니다.
    ========================================================= */
 .section1 { padding: 75px 0 30px; }
 .exp-cards { display: flex; gap: 25px; height: 410px; }
 .exp-card { flex: 1 1 0; display: flex; flex-direction: row; border-radius: 6px; overflow: hidden; background-color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.06); cursor: pointer; transition: flex 0.35s ease, box-shadow 0.35s ease; }
-.exp-card-media { position: relative; width: 100%; height: 100%; transition: width 0.35s ease; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; color: #fff; }
-.exp-card-media .mock-ui { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 18px; backdrop-filter: blur(4px); }
-.exp-card-media .mock-ui .url-bar { font-size: 12px; opacity: 0.85; margin-bottom: 8px; font-family: monospace; }
-.exp-card-media .mock-ui .brand-name { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 22px; }
-.exp-card-media .exp-media-title { position: absolute; left: 14px; bottom: 14px; z-index: 3; font-family: 'Paperlogy', sans-serif; font-weight: 500; padding: 5px 12px; border-radius: 4px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 20px; }
+.exp-card-media { position: relative; width: 100%; height: 100%; transition: width 0.35s ease; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; color: #fff; overflow: hidden; }
+.exp-card-media picture { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.exp-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.exp-card-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.35) 0%, rgba(15,23,42,0.72) 100%); z-index: 1; pointer-events: none; }
+.exp-card-media .mock-ui { position: relative; z-index: 2; background: rgba(15,23,42,0.62); border: 1px solid rgba(255,255,255,0.28); border-radius: 6px; padding: 12px 14px; backdrop-filter: blur(4px); }
+.exp-card-media .mock-ui .url-bar { font-size: 11px; opacity: 0.9; margin-bottom: 4px; font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.exp-card-media .mock-ui .brand-name { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 17px; }
+.exp-card-media .exp-media-title { position: relative; z-index: 3; align-self: flex-start; font-family: 'Paperlogy', sans-serif; font-weight: 500; padding: 5px 12px; border-radius: 4px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 18px; }
 
 .exp-card-body { width: 0; max-width: 0; flex: 0 0 auto; opacity: 0; overflow: hidden; background-color: #fff; display: flex; flex-direction: column; transition: width 0.35s ease, max-width 0.35s ease, opacity 0.2s ease; }
 .exp-card-inner { opacity: 0; padding: 26px 28px 22px; display: flex; flex-direction: column; flex: 1; transition: opacity 0.25s ease; }
 .exp-card-tag { display: inline-block; padding: 4px 10px; font-size: 15px; font-family: 'Paperlogy', sans-serif; font-weight: 500; border-radius: 3px; background-color: #565092; color: #fff; align-self: flex-start; margin-bottom: 14px; }
-.exp-card-title { font-size: 26px; font-family: 'Paperlogy', sans-serif; font-weight: 600; line-height: 1.28; margin-bottom: 16px; color: #222; }
-.exp-card-text { font-size: 16px; line-height: 1.62; color: #555; border-top: 1px dashed #afafaf; padding-top: 14px; margin-bottom: 16px; word-break: keep-all; }
-.exp-card-link { font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 16px; color: #000; display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 4px; border: 1px solid #e23d4e; background: #fff; transition: 0.3s ease; margin-top: auto; align-self: flex-start; }
-.exp-card-link:hover { background-color: #e23d4e; color: #fff; }
+.exp-card-title { font-size: 25px; font-family: 'Paperlogy', sans-serif; font-weight: 600; line-height: 1.28; margin-bottom: 16px; color: #222; }
+.exp-card-text { font-size: 15.5px; line-height: 1.62; color: #475569; border-top: 1px dashed #afafaf; padding-top: 14px; margin-bottom: 16px; word-break: keep-all; }
+.exp-card-link { font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 15px; color: #0f172a; display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 4px; border: 1px solid #c81e32; background: #fff; transition: 0.3s ease; margin-top: auto; align-self: flex-start; cursor: pointer; }
+.exp-card-link:hover { background-color: #c81e32; color: #fff; }
 
 .exp-cards:hover .exp-card { flex: 0.6; }
 .exp-cards:hover .exp-card:hover { flex: 1.4; box-shadow: 0 14px 32px rgba(0,0,0,0.12); }
@@ -195,45 +254,136 @@ header.scrolled nav.nav { opacity: 1; visibility: visible; transform: translateY
 
 .static-card-list { display: flex; justify-content: space-between; gap: 25px; width: 100%; }
 .health-card { position: relative; flex: 1; height: 370px; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,0.14); cursor: pointer; background: #111; }
-.health-card-img { width: 100%; height: 100%; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; transition: transform 0.5s ease, filter 0.5s ease; }
-.health-card:hover .health-card-img { transform: scale(1.05); filter: brightness(0.65); }
+.health-card-img { position: relative; width: 100%; height: 100%; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; color: #fff; transition: transform 0.5s ease, filter 0.5s ease; }
+.health-card-img picture { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.health-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.health-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.2) 55%, rgba(15,23,42,0.75) 100%); z-index: 1; pointer-events: none; }
+.card-media-caption { position: relative; z-index: 2; background: rgba(15,23,42,0.68); padding: 12px 14px; border-radius: 6px; }
+.card-kicker { font-family: 'Paperlogy', sans-serif; font-size: 12px; letter-spacing: 0.08em; opacity: 0.9; display: block; margin-bottom: 4px; }
+.card-heading { font-family: 'Paperlogy', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.health-card:hover .health-card-img { transform: scale(1.04); filter: brightness(0.75); }
 
-.health-card-text { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.72); padding: 16px 20px; overflow: hidden; max-height: 58px; transition: max-height 0.42s ease; }
-.health-card-title { font-size: 21px; font-family: 'Paperlogy', sans-serif; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
-.health-card-detail { margin-top: 16px; font-size: 16px; line-height: 1.58; color: #f1f5f9; opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; word-break: keep-all; }
-.health-card-footer { margin-top: 14px; }
-.health-card-footer .read-btn { display: inline-flex; align-items: center; padding: 6px 16px; font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 16px; border-radius: 3px; border: 1px solid #e23d4e; color: #e23d4e; background: #fff; transition: 0.2s; }
-.health-card-footer .read-btn:hover { background: #e23d4e; color: #fff; }
+.health-card-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(15, 23, 42, 0.86); padding: 16px 20px; overflow: hidden; max-height: 58px; transition: max-height 0.42s ease; }
+.health-card-title { font-size: 19px; font-family: 'Paperlogy', sans-serif; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.health-card-detail { margin-top: 14px; font-size: 15px; line-height: 1.58; color: #f1f5f9; opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; word-break: keep-all; }
+.health-card-footer { margin-top: 12px; }
+.health-card-footer .read-btn { display: inline-flex; align-items: center; padding: 6px 16px; font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 15px; border-radius: 3px; border: 1px solid #c81e32; color: #c81e32; background: #fff; transition: 0.2s; cursor: pointer; }
+.health-card-footer .read-btn:hover { background: #c81e32; color: #fff; }
 .health-card:hover .health-card-text { max-height: 235px; }
 .health-card:hover .health-card-detail { opacity: 1; transform: translateY(0); }
 
 /* 섹션 04 화이트 변형 스타일 */
-.section3 { padding: 65px 0 80px; }
+.section3 { padding: 65px 0 40px; }
 .section3 .health-card-text { background: rgba(255, 255, 255, 0.96); border-top: 1px solid #ececec; }
 .section3 .health-card-title { color: #222; }
 .section3 .health-card-detail { color: #444; }
 
 /* 요약 바 & 전체 인덱스 표 */
-.archive-summary-bar { margin-top: 32px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 26px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+.archive-summary-bar { margin-top: 32px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
 .archive-summary-left { display: flex; align-items: center; gap: 16px; }
 .archive-summary-left h4 { font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 20px; color: #1e293b; }
 .archive-summary-left p { font-size: 14px; color: #64748b; }
+.summary-archive-link { font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 15px; color: #144884; padding: 8px 16px; border: 1px solid #144884; border-radius: 6px; white-space: nowrap; transition: 0.2s; }
+.summary-archive-link:hover { background: #144884; color: #fff; }
 .full-index-box { margin-top: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 24px; }
 .full-index-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; font-family: 'Paperlogy', sans-serif; font-weight: 600; font-size: 16px; color: #334155; }
 .full-index-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 24px; }
-.full-index-item { display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; border-radius: 4px; font-size: 14px; color: #334155; }
+.full-index-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 4px; font-size: 14px; color: #334155; width: 100%; background: transparent; border: 0; cursor: pointer; text-align: left; }
 .full-index-item:hover { background: #f8fafc; color: #2563eb; }
 .full-index-item .num { font-family: 'Paperlogy', sans-serif; font-weight: 600; color: #565092; margin-right: 8px; }
-.full-index-item .date { font-size: 12px; color: #94a3b8; }
+.full-index-item .date { font-size: 12px; color: #64748b; }
+
+/* =========================================================
+   [7-B. 메인 경력 하이라이트 & Coming Soon 섹션]
+   ========================================================= */
+.career-highlights-section { padding: 48px 0 36px; }
+.highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.highlight-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 20px rgba(20,40,75,0.05); display: flex; flex-direction: column; }
+.highlight-media { aspect-ratio: 16 / 10; background: #0f172a; overflow: hidden; }
+.highlight-media picture,
+.highlight-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.highlight-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.highlight-tag { font-family: 'Paperlogy', sans-serif; font-size: 12px; font-weight: 600; color: #565092; }
+.highlight-body h3 { font-family: 'Paperlogy', sans-serif; font-size: 19px; color: #1e293b; line-height: 1.3; }
+.highlight-body p { font-size: 14.5px; color: #475569; line-height: 1.55; word-break: keep-all; }
+.highlight-link { margin-top: auto; padding-top: 6px; font-family: 'Paperlogy', sans-serif; font-size: 14px; font-weight: 600; color: #144884; }
+.highlight-link:hover { text-decoration: underline; }
+
+.coming-soon-section { padding: 36px 0 76px; }
+.coming-soon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.coming-soon-card { background: #fff; border: 1px dashed #94a3b8; border-radius: 10px; overflow: hidden; }
+.coming-soon-visual {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  background-color: #eef2ff;
+  background-image: repeating-linear-gradient(45deg, rgba(86,80,146,0.08) 0, rgba(86,80,146,0.08) 12px, transparent 12px, transparent 24px);
+}
+.coming-badge { font-family: 'Paperlogy', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #4338ca; background: #fff; border: 1px solid #c7d2fe; padding: 6px 14px; border-radius: 999px; }
+.coming-soon-body { padding: 20px 24px; }
+.coming-soon-body h3 { font-family: 'Paperlogy', sans-serif; font-size: 20px; color: #1e293b; margin-bottom: 4px; }
+.coming-category { font-size: 15px; color: #475569; margin-bottom: 12px; }
+.coming-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.coming-tags span { font-size: 13px; color: #334155; background: #f1f5f9; padding: 4px 10px; border-radius: 4px; }
+
+/* =========================================================
+   [7-C. 경력 아카이브(archive.html) 전용 스타일]
+   ========================================================= */
+.archive-main { padding: 130px 0 84px; }
+.archive-intro { text-align: center; margin-bottom: 36px; }
+.archive-intro h1 { font-family: 'Paperlogy', sans-serif; font-size: 40px; font-weight: 700; color: #14284b; margin-bottom: 10px; }
+.archive-intro p { font-size: 16.5px; color: #475569; max-width: 760px; margin: 0 auto; word-break: keep-all; }
+
+.archive-tablist { display: flex; justify-content: center; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; }
+.archive-tab {
+  font-family: 'Paperlogy', sans-serif; font-size: 16px; font-weight: 600;
+  padding: 12px 24px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #fff; color: #334155; cursor: pointer; transition: 0.2s;
+}
+.archive-tab[aria-selected="true"] { background: #144884; color: #fff; border-color: #144884; }
+
+.archive-panel-meta { font-size: 15px; color: #475569; margin-bottom: 18px; text-align: center; }
+.archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.archive-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(20,40,75,0.05); display: flex; flex-direction: column; }
+.archive-thumb-btn { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: #0f172a; border: 0; padding: 0; cursor: pointer; overflow: hidden; }
+.archive-thumb-btn picture,
+.archive-thumb-btn img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.35s ease; }
+.archive-thumb-btn:hover img { transform: scale(1.04); }
+.archive-card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.archive-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #565092; font-family: 'Paperlogy', sans-serif; font-weight: 600; }
+.archive-card-title { font-family: 'Paperlogy', sans-serif; font-size: 17px; color: #1e293b; line-height: 1.35; }
+.archive-card-client { font-size: 14px; color: #475569; margin-top: auto; }
+
+/* =========================================================
+   [7-D. 공용 라이트박스 모달]
+   ========================================================= */
+.lightbox-backdrop[hidden] { display: none; }
+.lightbox-backdrop {
+  position: fixed; inset: 0; z-index: 10050;
+  background: rgba(15, 23, 42, 0.86);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox-dialog {
+  width: 100%; max-width: 960px; max-height: 90vh;
+  background: #fff; border-radius: 10px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.lightbox-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; background: #14284b; color: #fff; }
+.lightbox-header h2 { font-family: 'Paperlogy', sans-serif; font-size: 18px; font-weight: 600; }
+.lightbox-close { width: 36px; height: 36px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; font-size: 20px; cursor: pointer; }
+.lightbox-close:hover { background: rgba(255,255,255,0.16); }
+.lightbox-body { padding: 20px; overflow-y: auto; text-align: center; background: #f8fafc; }
+.lightbox-body picture,
+.lightbox-body img { max-width: 100%; max-height: 68vh; width: auto; height: auto; margin: 0 auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.lightbox-caption { margin-top: 12px; font-size: 14px; color: #475569; }
 
 /* =========================================================
    [8. 푸터 & TOP 이동 버튼]
    ========================================================= */
 footer { background-color: #1c1a3f; color: #fff; padding: 42px 0; }
-.footer-inner { width: 88%; max-width: 1420px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.footer-inner { width: 88%; max-width: 1420px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-logo { font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 24px; margin-bottom: 6px; }
 .footer-copy { font-size: 14px; color: #cbd5e1; line-height: 1.6; }
-.footer-jump select { height: 44px; padding: 0 16px; border-radius: 4px; border: 0; background: #444172; color: #fff; font-family: 'NanumSquareNeo', sans-serif; font-size: 15px; cursor: pointer; }
+.footer-copy a { text-decoration: underline; text-underline-offset: 2px; }
+.footer-jump select { height: 44px; padding: 0 16px; border-radius: 4px; border: 0; background: #444172; color: #fff; font-family: 'NanumSquareNeo', sans-serif; font-size: 15px; cursor: pointer; max-width: 100%; }
 a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; border-radius: 50%; background: #144884; color: #fff; display: none; align-items: center; justify-content: center; font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.2); z-index: 900; }
 
 /* =========================================================
@@ -242,31 +392,66 @@ a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; b
 @media screen and (max-width: 900px) {
   header { height: 60px; }
   header nav.nav { display: none !important; }
-  header.scrolled .global-menu-toggle { display: flex; }
+  .global-menu-toggle { display: flex; }
   header .main a { font-size: 20px; }
-  header.scrolled .main { left: 16px; }
+  header.scrolled .main,
+  header.subpage-header .main { left: 16px; }
   .fullmenu-grid { grid-template-columns: 1fr; }
   .swiper-container.main-slider { width: 94%; aspect-ratio: 16 / 10; margin-top: 68px; }
-  .cover-thumbs-wrapper { display: none; }
-  .cover-intro-box { padding: 24px 28px; }
+  .cover-thumbs-wrapper,
+  .slider-nav-btn { display: none; }
+  .cover-intro-box { padding: 22px 26px; }
   .cover-intro-box h1 { font-size: 32px; }
   .main-slider .swiper-slide .content { left: 20px; bottom: 18px; width: 90%; }
-  .main-slider .swiper-slide .content .title { font-size: 24px; margin-bottom: 8px; }
+  .main-slider .swiper-slide .content .title { font-size: 22px; margin-bottom: 8px; }
+  .intro-steps-grid { grid-template-columns: 1fr; }
+  .intro-copy-title { font-size: 22px; }
   .wrapper_menu { width: 94%; }
-  .section_title p { font-size: 24px; }
+  .section_title p,
+  .archive-intro h1 { font-size: 24px; }
   .exp-cards { flex-wrap: wrap; gap: 10px; height: auto; }
-  .exp-card, .exp-cards:hover .exp-card, .exp-cards:hover .exp-card:hover { flex: 0 0 calc(50% - 5px) !important; width: calc(50% - 5px) !important; height: auto; aspect-ratio: 10 / 9; display: block; position: relative; }
-  .exp-card:nth-child(1), .exp-cards:hover .exp-card:nth-child(1) { flex: 0 0 100% !important; width: 100% !important; aspect-ratio: 20 / 9; }
-  .exp-card-media, .exp-cards:hover .exp-card:hover .exp-card-media { width: 100% !important; height: 100%; }
-  .exp-card-body { display: none !important; }
-  .exp-card-media .exp-media-title { left: 0; bottom: 0; width: 100%; border-radius: 0; text-align: center; font-size: 15px; padding: 7px 6px; }
+  /* [수정 A-2] 모바일에서도 카드 하단에 상세 정보·링크(사이트 보기/아카이브 이미지 보기)가 보이도록 카드 구조를 세로 flex로 변경 */
+  .exp-card, .exp-cards:hover .exp-card, .exp-cards:hover .exp-card:hover { flex: 0 0 calc(50% - 5px) !important; width: calc(50% - 5px) !important; height: auto; aspect-ratio: auto; display: flex; flex-direction: column; position: relative; }
+  .exp-card:nth-child(1), .exp-cards:hover .exp-card:nth-child(1) { flex: 0 0 100% !important; width: 100% !important; }
+  .exp-card-media, .exp-cards:hover .exp-card:hover .exp-card-media { width: 100% !important; height: auto; aspect-ratio: 16 / 10; }
+  .exp-card-media .mock-ui { display: none; }
+  .exp-card-body { display: flex !important; flex-direction: column; width: 100% !important; max-width: 100% !important; opacity: 1 !important; overflow: visible; border-left: 0 !important; border-top: 1px solid #eee; }
+  .exp-card-inner { opacity: 1 !important; padding: 12px 12px 14px; }
+  .exp-card-tag { font-size: 12px; padding: 3px 8px; margin-bottom: 8px; }
+  .exp-card-title { font-size: 16px; margin-bottom: 8px; }
+  .exp-card-text { display: none; }
+  .exp-card-link { font-size: 13px; padding: 7px 12px; margin-top: 0; }
+  .exp-card-media .exp-media-title { position: absolute; left: 0; bottom: 0; width: 100%; border-radius: 0; text-align: center; font-size: 14px; padding: 7px 6px; }
   .static-card-list { flex-wrap: wrap; gap: 10px; }
-  .static-card-list .health-card { flex: 0 0 calc(50% - 5px); width: calc(50% - 5px); height: auto; aspect-ratio: 10 / 9; }
-  .static-card-list .health-card:nth-of-type(1) { flex: 0 0 100%; width: 100%; aspect-ratio: 20 / 9; }
-  .health-card-text { max-height: 44px !important; padding: 10px 8px !important; text-align: center; }
-  .health-card-title { font-size: 15px; }
-  .health-card-detail { display: none !important; }
-  .archive-summary-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  /* [수정 A-1] 모바일에서도 .health-card-detail 안의 사이트 링크/아카이브 버튼이 보이도록 카드를 콘텐츠 높이에 맞춤 */
+  .static-card-list .health-card { flex: 0 0 calc(50% - 5px); width: calc(50% - 5px); height: auto; aspect-ratio: auto; }
+  .static-card-list .health-card:nth-of-type(1) { flex: 0 0 100%; width: 100%; }
+  .static-card-list .health-card-img { height: auto; aspect-ratio: 16 / 10; }
+  .card-media-caption { display: none; }
+  .health-card-text { position: static; max-height: none !important; padding: 12px 12px 14px !important; text-align: left; }
+  .health-card-title { font-size: 15px; white-space: normal; }
+  .health-card-detail { display: block !important; opacity: 1; transform: none; margin-top: 8px; font-size: 13px; }
+  .health-card-footer { margin-top: 10px; }
+  .health-card-footer .read-btn { font-size: 13px; padding: 5px 12px; }
+  .archive-summary-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
   .full-index-list { grid-template-columns: 1fr; }
+  .highlight-grid,
+  .coming-soon-grid,
+  .archive-grid { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; gap: 18px; text-align: center; }
+  .archive-main { padding: 92px 0 60px; }
+}
+
+/* =========================================================
+   [9-B. 태블릿 가로 보정 (901~1100px)]  ← [수정 A-3] PC 메뉴 5개(176px×5+패딩)가 901~906px에서 넘치지 않도록 보정
+   ========================================================= */
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+  header nav > ul > li { width: 155px; }
+  header nav > ul > li > a { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .img-move { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -11,7 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.0.7/css/swiper.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.0.7/js/swiper.min.js"></script>
 
-  <!-- 외부 스타일시트 연결 (같은 폴더에 위치해야 함) -->
+  <!-- 외부 스타일시트 연결 (상대경로) -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,25 +20,25 @@
   <!-- =========================================================
        [헤더 & 상단 고정 내비게이션]
        - 스크롤이 50px 이상 내려가면 script.js에 의해 .scrolled 클래스가 붙습니다.
-       - 메뉴 이름이나 프로젝트 링크를 바꿀 때는 아래 <ul> 안의 <a> 태그를 수정하세요.
+       - 02 현대자동차, 10 한국아나운서클럽은 라이브 URL이 없으므로 라이트박스 트리거로 연결합니다.
        ========================================================= -->
   <header id="siteHeader">
-    <h1 class="main"><a href="#">JongSung.Lee <span class="vol-badge">PORTFOLIO</span></a></h1>
+    <h1 class="main"><a href="index.html">JongSung.Lee <span class="vol-badge">PORTFOLIO</span></a></h1>
 
     <!-- 모바일(900px 이하) 전용 햄버거 메뉴 버튼 -->
-    <button type="button" class="global-menu-toggle" id="openFullMenu" aria-label="전체메뉴 열기">
+    <button type="button" class="global-menu-toggle" id="openFullMenu" aria-label="전체메뉴 열기" aria-expanded="false" aria-controls="fullMenuOverlay">
       <span></span><span></span><span></span>
     </button>
 
     <!-- PC 상단 드롭다운 메뉴 -->
-    <nav class="nav">
+    <nav class="nav" aria-label="주요 메뉴">
       <ul>
         <!-- 카테고리 1 -->
         <li>
           <a href="#sec-01">기업 · 협회</a>
           <ul>
-            <li><a href="https://www.skylifetalk.com/" target="_blank" rel="noopener"><span>01. 스카이라이프</span></a></li>
-            <li><a href="https://www.hyundai-webzine.com/hyundai-main-no04/" target="_blank" rel="noopener"><span>02. 현대자동차</span></a></li>
+            <li><a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener"><span>01. 스카이라이프</span></a></li>
+            <li><button type="button" class="nav-lightbox-btn" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷"><span>02. 현대자동차 (아카이브)</span></button></li>
             <li><a href="https://webzine.mynewsletter.co.kr/newsletter/kcha/202409/main.html" target="_blank" rel="noopener"><span>03. 대한병원행정관리자협회</span></a></li>
           </ul>
         </li>
@@ -45,7 +46,7 @@
         <li>
           <a href="#sec-02">기관 · 혁신</a>
           <ul>
-            <li><a href="https://www.hrdi-koreatech-webzine.com/main10th/" target="_blank" rel="noopener"><span>04. 기술교육대학교</span></a></li>
+            <li><a href="https://myonkorea.wixsite.com/koreatech" target="_blank" rel="noopener"><span>04. 한국기술교육대 능력개발교육원</span></a></li>
             <li><a href="https://webzine.mynewsletter.co.kr/newsletter/sand/202503_2/sand_newsletter_202503_2.html" target="_blank" rel="noopener"><span>05. 샌드연구소</span></a></li>
             <li><a href="https://webzine.mynewsletter.co.kr/newsletter/ccei/202410/main_202410.html" target="_blank" rel="noopener"><span>06. 경북창조경제혁신센터</span></a></li>
           </ul>
@@ -63,9 +64,17 @@
         <li>
           <a href="#sec-04">문화 · 아카이브</a>
           <ul>
-            <li><a href="https://www.annaclubwebzine.com/" target="_blank" rel="noopener"><span>10. 한국아나운서클럽</span></a></li>
+            <li><button type="button" class="nav-lightbox-btn" data-lightbox-file="myon-10_annaclub-webzine" data-lightbox-title="10. 한국아나운서클럽 웹진" data-lightbox-alt="한국아나운서클럽 웹진 아카이브 스크린샷"><span>10. 한국아나운서클럽 (아카이브)</span></button></li>
             <li><a href="https://www.myonlinenews.net/greentable8th" target="_blank" rel="noopener"><span>11. 식생활지원센터</span></a></li>
             <li><a href="https://myonkorea.wixsite.com/gwnu" target="_blank" rel="noopener"><span>12. 강릉원주대학교</span></a></li>
+          </ul>
+        </li>
+        <!-- 카테고리 5: 경력 아카이브 -->
+        <li>
+          <a href="archive.html">05. 경력 아카이브</a>
+          <ul>
+            <li><a href="archive.html#infothe"><span>Infothe (2014.01~2015.10)</span></a></li>
+            <li><a href="archive.html#dmu"><span>DMU (2012.04~2013.12)</span></a></li>
           </ul>
         </li>
       </ul>
@@ -74,20 +83,20 @@
 
   <!-- =========================================================
        [모바일 전체화면 메뉴 오버레이]
-       - PC 헤더 메뉴와 항목을 동일하게 유지하려면 여기도 함께 수정하세요.
+       - PC 헤더 메뉴와 항목을 동일하게 유지합니다.
        ========================================================= -->
-  <div class="fullmenu-overlay" id="fullMenuOverlay">
-    <button type="button" class="fullmenu-close" id="closeFullMenu" aria-label="닫기"><span></span><span></span></button>
+  <div class="fullmenu-overlay" id="fullMenuOverlay" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <button type="button" class="fullmenu-close" id="closeFullMenu" aria-label="전체메뉴 닫기"><span></span><span></span></button>
     <div class="fullmenu-grid">
       <div class="fullmenu-col">
         <h3>01. 기업 · 협회</h3>
-        <a href="https://www.skylifetalk.com/" target="_blank" rel="noopener">01. 스카이라이프 웹 매거진</a>
-        <a href="https://www.hyundai-webzine.com/hyundai-main-no04/" target="_blank" rel="noopener">02. 현대자동차 내부회계관리제도 뉴스레터</a>
+        <a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener">01. 스카이라이프 웹 매거진</a>
+        <button type="button" class="fullmenu-lightbox-btn" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷">02. 현대자동차 내부회계관리제도 (이미지 보기)</button>
         <a href="https://webzine.mynewsletter.co.kr/newsletter/kcha/202409/main.html" target="_blank" rel="noopener">03. 대한병원행정관리자협회 뉴스레터</a>
       </div>
       <div class="fullmenu-col">
         <h3>02. 기관 · 혁신</h3>
-        <a href="https://www.hrdi-koreatech-webzine.com/main10th/" target="_blank" rel="noopener">04. 기술교육대학교 능력개발교육원</a>
+        <a href="https://myonkorea.wixsite.com/koreatech" target="_blank" rel="noopener">04. 한국기술교육대 능력개발교육원</a>
         <a href="https://webzine.mynewsletter.co.kr/newsletter/sand/202503_2/sand_newsletter_202503_2.html" target="_blank" rel="noopener">05. 샌드연구소 뉴스레터</a>
         <a href="https://webzine.mynewsletter.co.kr/newsletter/ccei/202410/main_202410.html" target="_blank" rel="noopener">06. 경북창조경제혁신센터 웹진</a>
       </div>
@@ -99,19 +108,23 @@
       </div>
       <div class="fullmenu-col">
         <h3>04. 문화 · 아카이브</h3>
-        <a href="https://www.annaclubwebzine.com/" target="_blank" rel="noopener">10. 한국아나운서클럽 웹진</a>
+        <button type="button" class="fullmenu-lightbox-btn" data-lightbox-file="myon-10_annaclub-webzine" data-lightbox-title="10. 한국아나운서클럽 웹진" data-lightbox-alt="한국아나운서클럽 웹진 아카이브 스크린샷">10. 한국아나운서클럽 웹진 (이미지 보기)</button>
         <a href="https://www.myonlinenews.net/greentable8th" target="_blank" rel="noopener">11. 농림축산식품 식생활지원센터</a>
         <a href="https://myonkorea.wixsite.com/gwnu" target="_blank" rel="noopener">12. 강릉원주대학교 공모전 전시 사이트</a>
+        <h3 class="fullmenu-sub-heading">05. 경력 아카이브</h3>
+        <a href="archive.html">경력 아카이브 전체 (30건)</a>
+        <a href="archive.html#infothe">Infothe 12건 (2014.01~2015.10)</a>
+        <a href="archive.html#dmu">DMU 18건 (2012.04~2013.12)</a>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
        [메인 비주얼 슬라이더 (Swiper)]
-       - 슬라이드를 추가/삭제할 때는 .swiper-slide와 우측 .cover-thumb 개수를
-         똑같이 맞추고 data-slide-index(0부터 시작)를 순서대로 지정하세요.
+       - 슬라이드 0: 인트로 커버 (스크린샷 없음, 타이포 유지)
+       - 슬라이드 1~3: 01 스카이라이프, 02 현대자동차, 07 서울대 경영대
        ========================================================= -->
-  <div class="swiper-container main-slider">
+  <div class="swiper-container main-slider" role="region" aria-label="대표 포트폴리오 슬라이더">
     <div class="swiper-wrapper">
       <!-- 슬라이드 0: 인트로 커버 -->
       <div class="swiper-slide">
@@ -119,29 +132,44 @@
           <div class="cover-intro-box">
             <div class="sub">WEBZINE &amp; NEWSLETTER ARCHIVE</div>
             <h1>PORTFOLIO</h1>
-            <div class="author">JongSung.Lee · 12 Selected Works</div>
+            <div class="author">이종성 / JongSung.Lee · Webzine 12 &amp; Career 30</div>
           </div>
         </figure>
       </div>
       <!-- 슬라이드 1: No.01 스카이라이프 -->
       <div class="swiper-slide">
-        <figure class="slide-bgimg bg-cover-1"></figure>
+        <figure class="slide-bgimg bg-cover-1">
+          <picture>
+            <source media="(max-width: 900px)" srcset="images/mobile/myon-01_skylife-webzine.webp" type="image/webp" />
+            <img src="images/pc/myon-01_skylife-webzine.webp" alt="스카이라이프 웹 매거진 메인 화면 스크린샷" decoding="async" />
+          </picture>
+        </figure>
         <div class="content">
           <p class="title">Portfolio. No 01<br>스카이라이프 웹 매거진</p>
-          <a href="https://www.skylifetalk.com/" target="_blank" rel="noopener"><div class="cover_btn"><p><span>사이트 보기</span></p></div></a>
+          <a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener"><div class="cover_btn"><p><span>사이트 보기</span></p></div></a>
         </div>
       </div>
-      <!-- 슬라이드 2: No.02 현대자동차 -->
+      <!-- 슬라이드 2: No.02 현대자동차 (라이브 URL 없음 → 라이트박스) -->
       <div class="swiper-slide">
-        <figure class="slide-bgimg bg-cover-2"></figure>
+        <figure class="slide-bgimg bg-cover-2">
+          <picture>
+            <source media="(max-width: 900px)" srcset="images/mobile/myon-02_hyundai-icfr-newsletter.webp" type="image/webp" />
+            <img src="images/pc/myon-02_hyundai-icfr-newsletter.webp" alt="현대자동차 내부회계관리제도 뉴스레터 화면 스크린샷" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
         <div class="content">
           <p class="title">Portfolio. No 02<br>현대자동차 내부회계관리제도 뉴스레터</p>
-          <a href="https://www.hyundai-webzine.com/hyundai-main-no04/" target="_blank" rel="noopener"><div class="cover_btn"><p><span>사이트 보기</span></p></div></a>
+          <button type="button" class="cover_btn lightbox-trigger" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷"><p><span>아카이브 이미지 보기</span></p></button>
         </div>
       </div>
       <!-- 슬라이드 3: No.07 서울대학교 경영대학(원) -->
       <div class="swiper-slide">
-        <figure class="slide-bgimg bg-cover-3"></figure>
+        <figure class="slide-bgimg bg-cover-3">
+          <picture>
+            <source media="(max-width: 900px)" srcset="images/mobile/myon-07_snubiz-newsletter.webp" type="image/webp" />
+            <img src="images/pc/myon-07_snubiz-newsletter.webp" alt="서울대학교 경영대학(원) 뉴스레터 화면 스크린샷" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
         <div class="content">
           <p class="title">Portfolio. No 07<br>서울대학교 경영대학(원) 뉴스레터</p>
           <a href="https://www.myonlinenews.net/snubiz-202403" target="_blank" rel="noopener"><div class="cover_btn"><p><span>사이트 보기</span></p></div></a>
@@ -149,21 +177,49 @@
       </div>
     </div>
 
+    <!-- 슬라이더 이전/다음 접근성 컨트롤 -->
+    <button type="button" class="slider-nav-btn slider-prev" aria-label="이전 슬라이드">‹</button>
+    <button type="button" class="slider-nav-btn slider-next" aria-label="다음 슬라이드">›</button>
+
     <!-- 우측 원형 썸네일 버튼 (모바일에서는 숨김 처리됨) -->
     <div class="cover-thumbs-wrapper">
       <div class="cover-thumbs">
-        <button type="button" class="cover-thumb is-active" data-slide-index="0"><div class="cover-thumb-circle" style="background:#565092;">COVER</div></button>
-        <button type="button" class="cover-thumb" data-slide-index="1"><div class="cover-thumb-circle" style="background:#0f766e;">NO.01</div></button>
-        <button type="button" class="cover-thumb" data-slide-index="2"><div class="cover-thumb-circle" style="background:#1d4ed8;">NO.02</div></button>
-        <button type="button" class="cover-thumb" data-slide-index="3"><div class="cover-thumb-circle" style="background:#b45309;">NO.07</div></button>
+        <button type="button" class="cover-thumb is-active" data-slide-index="0" aria-current="true" aria-label="커버 슬라이드로 이동"><div class="cover-thumb-circle" style="background:#565092;">COVER</div></button>
+        <button type="button" class="cover-thumb" data-slide-index="1" aria-label="01번 스카이라이프 슬라이드로 이동"><div class="cover-thumb-circle" style="background:#0f766e;">NO.01</div></button>
+        <button type="button" class="cover-thumb" data-slide-index="2" aria-label="02번 현대자동차 슬라이드로 이동"><div class="cover-thumb-circle" style="background:#1d4ed8;">NO.02</div></button>
+        <button type="button" class="cover-thumb" data-slide-index="3" aria-label="07번 서울대 경영대 슬라이드로 이동"><div class="cover-thumb-circle" style="background:#b45309;">NO.07</div></button>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
+       [상단 인트로 카피: 고민 → 해결 → 효과]
+       ========================================================= -->
+  <section class="intro-copy-section" aria-label="작업 방식 소개">
+    <div class="wrapper_menu">
+      <div class="intro-copy-head">
+        <span class="sec-badge">PUBLISHING &amp; OPERATION · 이종성 / JongSung.Lee</span>
+        <h2 class="intro-copy-title">반복되는 웹진·뉴스레터 제작과 발송을 한 흐름으로 정리합니다</h2>
+      </div>
+      <div class="intro-steps-grid">
+        <article class="intro-step-card">
+          <div class="intro-step-label">01 · 고민</div>
+          <p>웹진·뉴스레터가 매달 나와야 하는데 기획·디자인·반응형·발송 메일까지 챙길 사람이 부족합니다. 발송 직후 깨지는 메일 소스나 모바일에서 무너지는 레이아웃은 운영 부담을 키웁니다.</p>
+        </article>
+        <article class="intro-step-card">
+          <div class="intro-step-label">02 · 해결</div>
+          <p>17년간 대기업 키오스크(10~22인치 발권기·창구 모니터·종합정보 TV)부터 공공·기관·대학·병원 웹진·뉴스레터 30여 건을 기획·퍼블리싱·발송까지 직접 다뤄 온 작업 방식으로 대응합니다.</p>
+        </article>
+        <article class="intro-step-card">
+          <div class="intro-step-label">03 · 효과</div>
+          <p>매월·격월 반복되는 웹진·뉴스레터 운영을 끊김 없이 이어가고, 과업 완수 자료와 발송용 코드까지 한 흐름으로 안정적으로 유지합니다. 문의: <a href="mailto:contact@example.com">contact@example.com</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
        [섹션 01] 기업 · 협회 (수평 확장 아코디언 카드)
-       - 각 .exp-card에 마우스를 올리면 오른쪽 상세 설명(.exp-card-body)이 펼쳐집니다.
-       - 배경색 변경: .exp-card-media의 style="background:..." 부분을 수정하세요.
        ========================================================= -->
   <section id="sec-01" class="section1">
     <div class="wrapper_menu">
@@ -175,7 +231,11 @@
         <!-- 카드 01 -->
         <article class="exp-card">
           <div class="exp-card-media" style="background:linear-gradient(135deg,#0d9488,#0f172a);">
-            <div class="mock-ui"><div class="url-bar">skylifetalk.com</div><div class="brand-name">SkyLife SKY TALK</div></div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-01_skylife-webzine.webp" type="image/webp" />
+              <img src="images/pc/myon-01_skylife-webzine.webp" alt="스카이라이프 웹 매거진 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="mock-ui"><div class="url-bar">myonkorea.wixsite.com/skylife</div><div class="brand-name">SkyLife SKY TALK</div></div>
             <span class="exp-media-title">01. 스카이라이프 웹 매거진</span>
           </div>
           <div class="exp-card-body">
@@ -183,14 +243,18 @@
               <div class="exp-card-tag">SkyLife Webzine · 2023. 06 ~</div>
               <h3 class="exp-card-title">스카이라이프<br>웹 매거진</h3>
               <p class="exp-card-text">케이티 계열사 '스카이라이프'의 사내 웹진. 웹진 디자인 프로젝트 참여 및 메인 &amp; 서브 페이지 구성작업, 수정 및 발송 메일 소스코드, 과업 완수 자료 제작 진행.</p>
-              <a href="https://www.skylifetalk.com/" target="_blank" rel="noopener" class="exp-card-link">사이트 보기 ➝</a>
+              <a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener" class="exp-card-link">사이트 보기 ➝</a>
             </div>
           </div>
         </article>
         <!-- 카드 02 -->
         <article class="exp-card">
           <div class="exp-card-media" style="background:linear-gradient(135deg,#1e3a8a,#0f172a);">
-            <div class="mock-ui"><div class="url-bar">hyundai-webzine.com</div><div class="brand-name">HYUNDAI The Frontline</div></div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-02_hyundai-icfr-newsletter.webp" type="image/webp" />
+              <img src="images/pc/myon-02_hyundai-icfr-newsletter.webp" alt="현대자동차 내부회계관리제도 뉴스레터 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="mock-ui"><div class="url-bar">ARCHIVE ONLY</div><div class="brand-name">HYUNDAI ICFR</div></div>
             <span class="exp-media-title">02. 현대자동차 뉴스레터</span>
           </div>
           <div class="exp-card-body">
@@ -198,13 +262,17 @@
               <div class="exp-card-tag">Hyundai ICFR · 2024. 03 ~</div>
               <h3 class="exp-card-title">현대자동차<br>내부회계관리제도 뉴스레터</h3>
               <p class="exp-card-text">'현대자동차' 사 내의 내부회계관리팀 웹 사보. 해당 프로젝트의 메인 및 세부페이지 구성작업 및 수정, 발송 메일용 소스코드 등 과업완수자료 제작 진행.</p>
-              <a href="https://www.hyundai-webzine.com/hyundai-main-no04/" target="_blank" rel="noopener" class="exp-card-link">사이트 보기 ➝</a>
+              <button type="button" class="exp-card-link lightbox-trigger" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷">아카이브 이미지 보기</button>
             </div>
           </div>
         </article>
         <!-- 카드 03 -->
         <article class="exp-card">
           <div class="exp-card-media" style="background:linear-gradient(135deg,#b45309,#27272a);">
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-03_kcha-newsletter.webp" type="image/webp" />
+              <img src="images/pc/myon-03_kcha-newsletter.webp" alt="대한병원행정관리자협회 뉴스레터 행진 스크린샷" loading="lazy" decoding="async" />
+            </picture>
             <div class="mock-ui"><div class="url-bar">mynewsletter.co.kr/kcha</div><div class="brand-name">대한병원행정관리자협회 행진</div></div>
             <span class="exp-media-title">03. 대한병원행정관리자협회</span>
           </div>
@@ -223,7 +291,6 @@
 
   <!-- =========================================================
        [섹션 02] 기관 · 혁신 (다크 배경 + 하단 롤업 카드)
-       - 카드에 마우스를 올리면 하단 텍스트 박스(.health-card-text)가 위로 펼쳐집니다.
        ========================================================= -->
   <section id="sec-02" class="section2">
     <div class="wrapper_menu">
@@ -235,22 +302,34 @@
         <!-- 카드 04 -->
         <article class="health-card">
           <div class="health-card-img" style="background:linear-gradient(135deg,#047857,#1e293b);">
-            <span style="font-family:'Paperlogy';font-size:14px;opacity:0.85;">HRDI KOREATECH</span>
-            <div style="font-family:'Paperlogy';font-size:24px;font-weight:700;">한국기술교육대학교<br>능력개발교육원 웹진</div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-04_hrdi-koreatech-webzine.webp" type="image/webp" />
+              <img src="images/pc/myon-04_hrdi-koreatech-webzine.webp" alt="한국기술교육대학교 능력개발교육원 뉴스레터 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="card-media-caption">
+              <span class="card-kicker">HRDI KOREATECH</span>
+              <div class="card-heading">한국기술교육대학교<br>능력개발교육원 웹진</div>
+            </div>
           </div>
           <div class="health-card-text">
-            <h3 class="health-card-title">04. 기술교육대학교 능력개발교육원 뉴스레터</h3>
+            <h3 class="health-card-title">04. 한국기술교육대 능력개발교육원 뉴스레터</h3>
             <div class="health-card-detail">
               <p>2023. 12 ~ · '한국기술교육대학교 능력개발교육원' 정규 뉴스레터. 메인 및 세부페이지 구성작업 및 수정, 발송 메일 소스코드 작업 진행.</p>
-              <div class="health-card-footer"><a href="https://www.hrdi-koreatech-webzine.com/main10th/" target="_blank" rel="noopener" class="read-btn">사이트 보기</a></div>
+              <div class="health-card-footer"><a href="https://myonkorea.wixsite.com/koreatech" target="_blank" rel="noopener" class="read-btn">사이트 보기</a></div>
             </div>
           </div>
         </article>
         <!-- 카드 05 -->
         <article class="health-card">
           <div class="health-card-img" style="background:linear-gradient(135deg,#1d4ed8,#172554);">
-            <span style="font-family:'Paperlogy';font-size:14px;opacity:0.85;">SAND RESEARCH INSTITUTE</span>
-            <div style="font-family:'Paperlogy';font-size:24px;font-weight:700;">Newsletter by SAND<br>샌드연구소 뉴스레터</div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-05_sand-newsletter.webp" type="image/webp" />
+              <img src="images/pc/myon-05_sand-newsletter.webp" alt="샌드연구소 뉴스레터 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="card-media-caption">
+              <span class="card-kicker">SAND RESEARCH INSTITUTE</span>
+              <div class="card-heading">Newsletter by SAND<br>샌드연구소 뉴스레터</div>
+            </div>
           </div>
           <div class="health-card-text">
             <h3 class="health-card-title">05. 샌드연구소 뉴스레터</h3>
@@ -263,8 +342,14 @@
         <!-- 카드 06 -->
         <article class="health-card">
           <div class="health-card-img" style="background:linear-gradient(135deg,#4338ca,#1e1b4b);">
-            <span style="font-family:'Paperlogy';font-size:14px;opacity:0.85;">CCEI WEBZINE</span>
-            <div style="font-family:'Paperlogy';font-size:24px;font-weight:700;">경북창조경제혁신센터<br>정규 웹진</div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-06_ccei-webzine.webp" type="image/webp" />
+              <img src="images/pc/myon-06_ccei-webzine.webp" alt="경북창조경제혁신센터 웹진 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="card-media-caption">
+              <span class="card-kicker">CCEI WEBZINE</span>
+              <div class="card-heading">경북창조경제혁신센터<br>정규 웹진</div>
+            </div>
           </div>
           <div class="health-card-text">
             <h3 class="health-card-title">06. 경북창조경제혁신센터 웹진</h3>
@@ -280,7 +365,6 @@
 
   <!-- =========================================================
        [섹션 03] 대학 · 글로벌 · 의료 (수평 확장 아코디언 카드)
-       - 섹션 01과 동일한 .section1 / .exp-cards 스타일을 재사용합니다.
        ========================================================= -->
   <section id="sec-03" class="section1">
     <div class="wrapper_menu">
@@ -292,6 +376,10 @@
         <!-- 카드 07 -->
         <article class="exp-card">
           <div class="exp-card-media" style="background:linear-gradient(135deg,#1e40af,#0f172a);">
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-07_snubiz-newsletter.webp" type="image/webp" />
+              <img src="images/pc/myon-07_snubiz-newsletter.webp" alt="서울대학교 경영대학(원) 뉴스레터 스크린샷" loading="lazy" decoding="async" />
+            </picture>
             <div class="mock-ui"><div class="url-bar">myonlinenews.net/snubiz</div><div class="brand-name">SNU BUSINESS SCHOOL</div></div>
             <span class="exp-media-title">07. 서울대 경영대학(원)</span>
           </div>
@@ -307,6 +395,10 @@
         <!-- 카드 08 -->
         <article class="exp-card">
           <div class="exp-card-media" style="background:linear-gradient(135deg,#0369a1,#0c4a6e);">
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-08_globallogitop-newsletter.webp" type="image/webp" />
+              <img src="images/pc/myon-08_globallogitop-newsletter.webp" alt="글로벌로지탑 뉴스레터 스크린샷" loading="lazy" decoding="async" />
+            </picture>
             <div class="mock-ui"><div class="url-bar">mynewsletter.co.kr/logitop</div><div class="brand-name">GLOBAL LOGITOP</div></div>
             <span class="exp-media-title">08. 글로벌로지탑 뉴스레터</span>
           </div>
@@ -322,6 +414,10 @@
         <!-- 카드 09 -->
         <article class="exp-card">
           <div class="exp-card-media" style="background:linear-gradient(135deg,#881337,#1f2937);">
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-09_kuah-newsletter.webp" type="image/webp" />
+              <img src="images/pc/myon-09_kuah-newsletter.webp" alt="고려대학교 안암병원 뉴스레터 스크린샷" loading="lazy" decoding="async" />
+            </picture>
             <div class="mock-ui"><div class="url-bar">mynewsletter.co.kr/kuah</div><div class="brand-name">고려대학교 안암병원</div></div>
             <span class="exp-media-title">09. 고려대학교 안암병원</span>
           </div>
@@ -348,25 +444,37 @@
         <p><span class="highlight-box">문화 · 공공 · 전시 아카이브</span></p>
       </div>
       <div class="static-card-list">
-        <!-- 카드 10 -->
+        <!-- 카드 10 (라이브 URL 없음 → 라이트박스) -->
         <article class="health-card">
           <div class="health-card-img" style="background:linear-gradient(135deg,#be185d,#31102f);">
-            <span style="font-family:'Paperlogy';font-size:14px;opacity:0.85;">ANNACLUB WEBZINE</span>
-            <div style="font-family:'Paperlogy';font-size:24px;font-weight:700;">한국아나운서클럽<br>소식지 웹진</div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-10_annaclub-webzine.webp" type="image/webp" />
+              <img src="images/pc/myon-10_annaclub-webzine.webp" alt="한국아나운서클럽 웹진 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="card-media-caption">
+              <span class="card-kicker">ANNACLUB WEBZINE</span>
+              <div class="card-heading">한국아나운서클럽<br>소식지 웹진</div>
+            </div>
           </div>
           <div class="health-card-text">
             <h3 class="health-card-title">10. 한국아나운서클럽 웹진</h3>
             <div class="health-card-detail">
               <p>2024. 01 ~ 2025. 04 · '한국아나운서클럽'의 소식지 웹진. 메인 및 서브 페이지 구성작업, 수정 작업 진행.</p>
-              <div class="health-card-footer"><a href="https://www.annaclubwebzine.com/" target="_blank" rel="noopener" class="read-btn">사이트 보기</a></div>
+              <div class="health-card-footer"><button type="button" class="read-btn lightbox-trigger" data-lightbox-file="myon-10_annaclub-webzine" data-lightbox-title="10. 한국아나운서클럽 웹진" data-lightbox-alt="한국아나운서클럽 웹진 아카이브 스크린샷">아카이브 이미지 보기</button></div>
             </div>
           </div>
         </article>
         <!-- 카드 11 -->
         <article class="health-card">
           <div class="health-card-img" style="background:linear-gradient(135deg,#15803d,#14532d);">
-            <span style="font-family:'Paperlogy';font-size:14px;opacity:0.85;">GREENTABLE NEWSLETTER</span>
-            <div style="font-family:'Paperlogy';font-size:24px;font-weight:700;">농림축산식품부<br>식생활지원센터 뉴스레터</div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-11_greentable-newsletter.webp" type="image/webp" />
+              <img src="images/pc/myon-11_greentable-newsletter.webp" alt="농림축산식품 식생활지원센터 뉴스레터 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="card-media-caption">
+              <span class="card-kicker">GREENTABLE NEWSLETTER</span>
+              <div class="card-heading">농림축산식품부<br>식생활지원센터 뉴스레터</div>
+            </div>
           </div>
           <div class="health-card-text">
             <h3 class="health-card-title">11. 농림축산식품 식생활지원센터 뉴스레터</h3>
@@ -379,8 +487,14 @@
         <!-- 카드 12 -->
         <article class="health-card">
           <div class="health-card-img" style="background:linear-gradient(135deg,#6d28d9,#1e1b4b);">
-            <span style="font-family:'Paperlogy';font-size:14px;opacity:0.85;">GWNU EXHIBITION SITE</span>
-            <div style="font-family:'Paperlogy';font-size:24px;font-weight:700;">강릉원주대학교<br>공모전 수상작 전시 사이트</div>
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/myon-12_gwnu-exhibition.webp" type="image/webp" />
+              <img src="images/pc/myon-12_gwnu-exhibition.webp" alt="강릉원주대학교 공모전 수상작 전시 사이트 스크린샷" loading="lazy" decoding="async" />
+            </picture>
+            <div class="card-media-caption">
+              <span class="card-kicker">GWNU EXHIBITION SITE</span>
+              <div class="card-heading">강릉원주대학교<br>공모전 수상작 전시 사이트</div>
+            </div>
           </div>
           <div class="health-card-text">
             <h3 class="health-card-title">12. 강릉원주대학교 공모전 수상작 전시 사이트</h3>
@@ -396,40 +510,140 @@
       <div class="archive-summary-bar">
         <div class="archive-summary-left">
           <div class="img-move" style="width:44px;height:44px;flex-shrink:0;">
-            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <polygon points="32,6 56,19 32,32 8,19" fill="#818cf8"/>
               <polygon points="8,19 32,32 32,58 8,45" fill="#4f46e5"/>
               <polygon points="56,19 32,32 32,58 56,45" fill="#312e81"/>
             </svg>
           </div>
           <div>
-            <h4>총 12개 웹진 · 뉴스레터 구축 아카이브</h4>
-            <p>2023. 06 ~ 2025. 05 · 메인/서브 페이지 구성, 반응형 퍼블리싱 및 발송용 이메일 HTML 소스코드 제작</p>
+            <h4>MyOn Korea 12건 + 경력 아카이브 30건</h4>
+            <p>2023. 06 ~ 2025. 05 웹진·뉴스레터 구축 및 2012~2015년 키오스크·웹·뉴스레터 경력 기록</p>
           </div>
         </div>
-        <div style="font-family:'Paperlogy';font-size:14px;color:#565092;font-weight:600;">JongSung.Lee Portfolio</div>
+        <a href="archive.html" class="summary-archive-link">경력 아카이브 전체 보기 →</a>
       </div>
 
       <!-- 전체 12개 프로젝트 인덱스 표 -->
       <div class="full-index-box">
         <div class="full-index-header">
-          <span>전체 목록 한눈에 보기 (All 12 Projects Index)</span>
-          <span style="font-size:13px;color:#64748b;font-weight:400;">클릭 시 실제 라이브 사이트로 이동합니다</span>
+          <span>전체 목록 한눈에 보기 (MyOn Korea 12 Projects)</span>
+          <span style="font-size:13px;color:#64748b;font-weight:400;">라이브 링크 또는 아카이브 이미지 뷰어로 연결됩니다</span>
         </div>
         <div class="full-index-list">
-          <a href="https://www.skylifetalk.com/" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">01</strong>스카이라이프 웹 매거진</span><span class="date">2023.06~</span></a>
-          <a href="https://www.hyundai-webzine.com/hyundai-main-no04/" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">02</strong>현대자동차 내부회계관리제도</span><span class="date">2024.03~</span></a>
+          <a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">01</strong>스카이라이프 웹 매거진</span><span class="date">2023.06~</span></a>
+          <button type="button" class="full-index-item full-index-btn lightbox-trigger" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷"><span><strong class="num">02</strong>현대자동차 내부회계관리제도</span><span class="date">이미지 보기</span></button>
           <a href="https://webzine.mynewsletter.co.kr/newsletter/kcha/202409/main.html" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">03</strong>대한병원행정관리자협회</span><span class="date">2023.09~</span></a>
-          <a href="https://www.hrdi-koreatech-webzine.com/main10th/" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">04</strong>기술교육대학교 능력개발교육원</span><span class="date">2023.12~</span></a>
+          <a href="https://myonkorea.wixsite.com/koreatech" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">04</strong>한국기술교육대 능력개발교육원</span><span class="date">2023.12~</span></a>
           <a href="https://webzine.mynewsletter.co.kr/newsletter/sand/202503_2/sand_newsletter_202503_2.html" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">05</strong>샌드연구소 뉴스레터</span><span class="date">2024.06~</span></a>
           <a href="https://webzine.mynewsletter.co.kr/newsletter/ccei/202410/main_202410.html" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">06</strong>경북창조경제혁신센터 웹진</span><span class="date">2023.06~</span></a>
           <a href="https://www.myonlinenews.net/snubiz-202403" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">07</strong>서울대학교 경영대학(원)</span><span class="date">2024.03~</span></a>
           <a href="https://webzine.mynewsletter.co.kr/newsletter/logitop/202505/main_850.html" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">08</strong>글로벌로지탑 뉴스레터</span><span class="date">2023.06~</span></a>
           <a href="https://webzine.mynewsletter.co.kr/newsletter/kuah/202505/main.html" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">09</strong>고려대학교 안암병원</span><span class="date">2023.06~</span></a>
-          <a href="https://www.annaclubwebzine.com/" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">10</strong>한국아나운서클럽 웹진</span><span class="date">2024.01~</span></a>
+          <button type="button" class="full-index-item full-index-btn lightbox-trigger" data-lightbox-file="myon-10_annaclub-webzine" data-lightbox-title="10. 한국아나운서클럽 웹진" data-lightbox-alt="한국아나운서클럽 웹진 아카이브 스크린샷"><span><strong class="num">10</strong>한국아나운서클럽 웹진</span><span class="date">이미지 보기</span></button>
           <a href="https://www.myonlinenews.net/greentable8th" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">11</strong>농림축산식품 식생활지원센터</span><span class="date">2023.06~</span></a>
           <a href="https://myonkorea.wixsite.com/gwnu" target="_blank" rel="noopener" class="full-index-item"><span><strong class="num">12</strong>강릉원주대학교 공모전 전시</span><span class="date">2024.01</span></a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       [경력 하이라이트] Infothe & DMU 대표작 3건 미리보기
+       ========================================================= -->
+  <section id="career-highlights" class="career-highlights-section">
+    <div class="wrapper_menu">
+      <div class="section_title">
+        <div class="sec-badge">CAREER HIGHLIGHTS · INFOTHE &amp; DMU</div>
+        <p><span class="highlight-box">경력 하이라이트</span></p>
+      </div>
+      <div class="highlight-grid">
+        <article class="highlight-card">
+          <div class="highlight-media">
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/dmu-04_17t-incheon-airport.webp" type="image/webp" />
+              <img src="images/pc/dmu-04_17t-incheon-airport.webp" alt="인천국제공항 17인치 스탠드형 발권기 UI 화면" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="highlight-body">
+            <span class="highlight-tag">DMU · 17인치 발권기</span>
+            <h3>인천국제공항 17T 스탠드형 발권기</h3>
+            <p>다국어·현장 동선을 고려한 공항 발권 키오스크 UI 화면 설계 및 그래픽 구성.</p>
+            <a href="archive.html#dmu" class="highlight-link">경력 아카이브 전체 보기 →</a>
+          </div>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-media">
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/dmu-17_bloodlab-asan-hospital.webp" type="image/webp" />
+              <img src="images/pc/dmu-17_bloodlab-asan-hospital.webp" alt="아산병원 채혈실 대기 안내화면 UI" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="highlight-body">
+            <span class="highlight-tag">DMU · 병원 대기용 솔루션</span>
+            <h3>아산병원 채혈실 안내화면</h3>
+            <p>원내 방문객이 번호와 순서를 직관적으로 확인할 수 있도록 구성한 대기 안내 화면.</p>
+            <a href="archive.html#dmu" class="highlight-link">경력 아카이브 전체 보기 →</a>
+          </div>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-media">
+            <picture>
+              <source media="(max-width: 900px)" srcset="images/mobile/infothe-02_secon-homepage.webp" type="image/webp" />
+              <img src="images/pc/infothe-02_secon-homepage.webp" alt="세계보안 엑스포 2014~2016 홈페이지 디자인" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="highlight-body">
+            <span class="highlight-tag">Infothe · 홈페이지 디자인 기획</span>
+            <h3>세계보안 엑스포 2014~2016 홈페이지</h3>
+            <p>전시 일정·참가 안내·프로그램 정보를 구조화한 보안 산업 행사 웹 디자인 기획.</p>
+            <a href="archive.html#infothe" class="highlight-link">경력 아카이브 전체 보기 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       [Coming Soon] 추후 업로드 예정 빈 슬롯 2개
+       ========================================================= -->
+  <section id="coming-soon" class="coming-soon-section">
+    <div class="wrapper_menu">
+      <div class="section_title">
+        <div class="sec-badge">NEXT PROJECT · COMING SOON</div>
+        <p><span class="highlight-box">Coming Soon</span></p>
+      </div>
+      <div class="coming-soon-grid">
+        <!-- 빈 슬롯 1: 추후 <picture> 이미지를 .coming-soon-visual 내부에 교체 -->
+        <article class="coming-soon-card">
+          <div class="coming-soon-visual" aria-hidden="true">
+            <!-- TODO: 이미지 준비 시 여기에 <picture> 교체 -->
+            <span class="coming-badge">COMING SOON · 준비 중</span>
+          </div>
+          <div class="coming-soon-body">
+            <h3>차밥스</h3>
+            <p class="coming-category">전기차 충전허브 서비스 앱</p>
+            <div class="coming-tags">
+              <span>Adobe XD</span>
+              <span>UI/UX</span>
+            </div>
+          </div>
+        </article>
+        <!-- 빈 슬롯 2: 추후 <picture> 이미지를 .coming-soon-visual 내부에 교체 -->
+        <article class="coming-soon-card">
+          <div class="coming-soon-visual" aria-hidden="true">
+            <!-- TODO: 이미지 준비 시 여기에 <picture> 교체 -->
+            <span class="coming-badge">COMING SOON · 준비 중</span>
+          </div>
+          <div class="coming-soon-body">
+            <h3>해외 봉사활동 뉴스레터 웹진</h3>
+            <p class="coming-category">오프라인 하드코딩 · 4×4 카드뉴스</p>
+            <div class="coming-tags">
+              <span>오프라인 하드코딩</span>
+              <span>4×4 카드뉴스</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -440,33 +654,51 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="footer-logo">JongSung.Lee</div>
-        <div class="footer-copy">Webzine &amp; Newsletter Design / Publishing Portfolio<br>Copyright © JongSung.Lee. All rights reserved.</div>
+        <div class="footer-logo">이종성 / JongSung.Lee</div>
+        <div class="footer-copy">Webzine &amp; Newsletter Design / Publishing Portfolio · <a href="mailto:contact@example.com">contact@example.com</a><br>Copyright © JongSung.Lee. All rights reserved.</div>
       </div>
       <div class="footer-jump">
-        <select onchange="if(this.value) window.open(this.value, '_blank');">
+        <select id="footerProjectJump" aria-label="프로젝트 바로가기">
           <option value="">프로젝트 바로가기 ▾</option>
-          <option value="https://www.skylifetalk.com/">01. 스카이라이프 웹 매거진</option>
-          <option value="https://www.hyundai-webzine.com/hyundai-main-no04/">02. 현대자동차 내부회계관리제도</option>
+          <option value="https://myonkorea.wixsite.com/skylife">01. 스카이라이프 웹 매거진</option>
+          <option value="lightbox:myon-02_hyundai-icfr-newsletter">02. 현대자동차 내부회계관리제도 (아카이브 이미지)</option>
           <option value="https://webzine.mynewsletter.co.kr/newsletter/kcha/202409/main.html">03. 대한병원행정관리자협회</option>
-          <option value="https://www.hrdi-koreatech-webzine.com/main10th/">04. 기술교육대학교 능력개발교육원</option>
+          <option value="https://myonkorea.wixsite.com/koreatech">04. 한국기술교육대 능력개발교육원</option>
           <option value="https://webzine.mynewsletter.co.kr/newsletter/sand/202503_2/sand_newsletter_202503_2.html">05. 샌드연구소 뉴스레터</option>
           <option value="https://webzine.mynewsletter.co.kr/newsletter/ccei/202410/main_202410.html">06. 경북창조경제혁신센터 웹진</option>
           <option value="https://www.myonlinenews.net/snubiz-202403">07. 서울대학교 경영대학(원)</option>
           <option value="https://webzine.mynewsletter.co.kr/newsletter/logitop/202505/main_850.html">08. 글로벌로지탑 뉴스레터</option>
           <option value="https://webzine.mynewsletter.co.kr/newsletter/kuah/202505/main.html">09. 고려대학교 안암병원</option>
-          <option value="https://www.annaclubwebzine.com/">10. 한국아나운서클럽 웹진</option>
+          <option value="lightbox:myon-10_annaclub-webzine">10. 한국아나운서클럽 웹진 (아카이브 이미지)</option>
           <option value="https://www.myonlinenews.net/greentable8th">11. 농림축산식품 식생활지원센터</option>
           <option value="https://myonkorea.wixsite.com/gwnu">12. 강릉원주대학교 공모전 전시</option>
+          <option value="archive.html">05. 경력 아카이브 전체 (30건)</option>
         </select>
       </div>
     </div>
   </footer>
 
-  <!-- 우측 하단 맨 위로 이동 버튼 -->
-  <a href="#" class="top" id="goTopBtn">TOP</a>
+  <!-- 공용 라이트박스 모달 -->
+  <div class="lightbox-backdrop" id="portfolioLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h2 id="lightboxTitle">아카이브 이미지</h2>
+        <button type="button" class="lightbox-close" id="closeLightbox" aria-label="미리보기 닫기">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <picture id="lightboxPicture">
+          <source media="(max-width: 900px)" srcset="" type="image/webp" />
+          <img src="" alt="" decoding="async" />
+        </picture>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
 
-  <!-- 외부 스크립트 연결 (같은 폴더에 위치해야 함) -->
+  <!-- 우측 하단 맨 위로 이동 버튼 -->
+  <a href="#" class="top" id="goTopBtn" aria-label="맨 위로 이동">TOP</a>
+
+  <!-- 외부 스크립트 연결 (상대경로) -->
   <script src="script.js"></script>
 </body>
 </html>
