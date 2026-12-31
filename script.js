@@ -243,6 +243,23 @@ document.addEventListener('keydown', function (e) {
       closeMenu(true);
     }
   }
+  /* [v2 검수 반영] 모바일 전체메뉴 열림 중 Tab 포커스가 메뉴 밖으로 빠져나가지 않도록 순환 처리 */
+  if (overlay && overlay.classList.contains('active') && e.key === 'Tab') {
+    var menuFocusable = Array.prototype.slice.call(overlay.querySelectorAll('a[href], button:not([disabled])'));
+    if (!menuFocusable.length) return;
+    var menuFirst = menuFocusable[0];
+    var menuLast = menuFocusable[menuFocusable.length - 1];
+    if (e.shiftKey && document.activeElement === menuFirst) {
+      e.preventDefault();
+      menuLast.focus();
+    } else if (!e.shiftKey && document.activeElement === menuLast) {
+      e.preventDefault();
+      menuFirst.focus();
+    } else if (!overlay.contains(document.activeElement)) {
+      e.preventDefault();
+      menuFirst.focus();
+    }
+  }
 });
 
 /* =========================================================
