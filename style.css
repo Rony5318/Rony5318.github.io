@@ -1,3 +1,17 @@
+/* =========================================================
+   [TOKENS] 디자인 공통 변수 — 간격·높이·색상 수정 시 여기만 변경
+   ========================================================= */
+:root {
+  --card-gap: 12px;
+  --sec2-head-h: 90px;
+  --sec2-fold-h: 54px;
+  --sec3-head-h: 98px;
+  --sec3-fold-h: 46px;
+  --brand-navy: #14284b;
+  --brand-blue: #144884;
+  --brand-accent: #565092;
+}
+
 /* style.css */
 /* =========================================================
    [1. 기본 초기화 & 공통 스타일]
@@ -73,7 +87,7 @@ header nav > ul > li > a .nav-caret { width: 0; height: 0; font-size: 0; line-he
 header nav > ul > li:hover > a .nav-caret,
 header nav > ul > li:focus-within > a .nav-caret { transform: rotate(180deg); }
 header nav > ul > li:hover > a,
-header nav > ul > li:focus-within > a { color: #000 !important; }
+header nav > ul > li:focus-within > a { color: #000; }
 header nav > ul > li > a.is-current-page { color: #fffd7c; text-decoration: underline; text-underline-offset: 6px; }
 
 /* 서브메뉴 드롭다운 (회사별 3메뉴) */
@@ -294,14 +308,16 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .health-card-footer .read-btn { display: inline-flex; align-items: center; padding: 5px 12px; font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 12.5px; border-radius: 3px; border: 1px solid #c81e32; color: #c81e32; background: #fff; transition: 0.2s; cursor: pointer; }
 .health-card-footer .read-btn:hover { background: #c81e32; color: #fff; }
 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
-.section2 .card-media-caption { height: 90px; display: flex; flex-direction: column; justify-content: center; }
-.section2 .health-card-text { height: 54px; max-height: 54px; padding: 9px 16px; }
+/* [S02] 인포더 카드 상단·하단 높이 (:root 변수 연동) */
+.section2 .card-media-caption { height: var(--sec2-head-h); display: flex; flex-direction: column; justify-content: center; }
+.section2 .health-card-text { height: var(--sec2-fold-h); max-height: var(--sec2-fold-h); padding: 9px 16px; }
 .health-card-kicker { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; line-height: 1.25; margin-bottom: 2px; }
-.section2 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
-.section3 .card-media-caption { height: 98px; display: flex; flex-direction: column; justify-content: center; background: rgba(255, 255, 255, 0.96); color: #1e293b; border: 1px solid #ececec; transition: background 0.25s ease; }
+.section2 .health-card:hover .health-card-text { height: calc(100% - var(--sec2-head-h) - (var(--card-gap) * 2)); max-height: calc(100% - var(--sec2-head-h) - (var(--card-gap) * 2)); justify-content: center; }
+/* [S03] DMU 카드 상단·하단 높이 (:root 변수 연동) */
+.section3 .card-media-caption { height: var(--sec3-head-h); display: flex; flex-direction: column; justify-content: center; background: rgba(255, 255, 255, 0.96); color: #1e293b; border: 1px solid #ececec; transition: background 0.25s ease; }
 .section3 .health-card:hover .card-media-caption { background: #ffffff; }
 .section3 .card-kicker { color: #475569; }
-.section3 .health-card:hover .health-card-text { height: calc(100% - 122px); max-height: calc(100% - 122px); justify-content: center; }
+.section3 .health-card:hover .health-card-text { height: calc(100% - var(--sec3-head-h) - (var(--card-gap) * 2)); max-height: calc(100% - var(--sec3-head-h) - (var(--card-gap) * 2)); justify-content: center; }
 .health-card:hover .health-card-detail { opacity: 1; transform: translateY(0); }
 
 /* 섹션 04 화이트 변형 스타일 */

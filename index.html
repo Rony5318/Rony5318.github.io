@@ -16,7 +16,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.0.7/js/swiper.min.js"></script>
 
   <!-- 외부 스타일시트 연결 (상대경로) -->
-  <link rel="stylesheet" href="style.css?v=20261231k" />
+  <link rel="stylesheet" href="style.css?v=20270101a" />
 </head>
 <body>
 
@@ -26,7 +26,7 @@
        - 현재 페이지에 해당하는 메뉴에 is-current-page / aria-current="page"를 표시합니다.
        ========================================================= -->
   <header id="siteHeader">
-    <h1 class="main"><a href="index.html">JongSung.Lee <span class="vol-badge">PORTFOLIO</span></a></h1>
+    <div class="main"><a href="index.html">JongSung.Lee <span class="vol-badge">PORTFOLIO</span></a></div>
 
     <!-- 모바일(900px 이하) 전용 햄버거 메뉴 버튼 -->
     <button type="button" class="global-menu-toggle" id="openFullMenu" aria-label="전체메뉴 열기" aria-expanded="false" aria-controls="fullMenuOverlay">
@@ -79,7 +79,7 @@
        [모바일 전체화면 메뉴 오버레이]
        - PC 헤더 메뉴와 동일하게 회사별 3개 구획(마이온코리아 · 인포더 · DMU)으로 유지합니다.
        ========================================================= -->
-  <div class="fullmenu-overlay" id="fullMenuOverlay" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+  <div class="fullmenu-overlay" id="fullMenuOverlay" role="dialog" aria-modal="true" aria-label="전체 메뉴" aria-hidden="true" inert>
     <button type="button" class="fullmenu-close" id="closeFullMenu" aria-label="전체메뉴 닫기"><span></span><span></span></button>
     <div class="fullmenu-grid">
       <div class="fullmenu-col">
@@ -111,7 +111,6 @@
         <a href="dmu.html?cat=hospital">순번 · 병원 안내</a>
       </div>
     </div>
-  </div>
   </div>
 
   <!-- =========================================================
@@ -544,6 +543,6 @@
   <a href="#" class="top" id="goTopBtn" aria-label="맨 위로 이동">TOP</a>
 
   <!-- 외부 스크립트 연결 (상대경로) -->
-  <script src="script.js?v=20261231k"></script>
+  <script src="script.js?v=20270101a"></script>
 </body>
 </html>

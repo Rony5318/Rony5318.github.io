@@ -121,7 +121,9 @@ var closeFullMenuBtn = document.getElementById('closeFullMenu');
 function openMenu() {
   if (!overlay) return;
   overlay.classList.add('active');
-  document.body.style.overflow = 'hidden'; /* [수정 B-1] 메뉴 열림 중 배경 스크롤 잠금 */
+  overlay.removeAttribute('inert');        /* [C-01] 열림 시 키보드 접근 허용 */
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden'; /* [B-1] 메뉴 열림 중 배경 스크롤 잠금 */
   if (openFullMenuBtn) openFullMenuBtn.setAttribute('aria-expanded', 'true');
   if (closeFullMenuBtn) closeFullMenuBtn.focus();
 }
@@ -129,6 +131,8 @@ function openMenu() {
 function closeMenu(restoreFocus) {
   if (!overlay) return;
   overlay.classList.remove('active');
+  overlay.setAttribute('inert', '');       /* [C-01] 닫힘 시 Tab 포커스 차단 */
+  overlay.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   if (openFullMenuBtn) {
     openFullMenuBtn.setAttribute('aria-expanded', 'false');
