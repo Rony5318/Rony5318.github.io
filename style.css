@@ -69,7 +69,7 @@ header nav > ul > li > a {
   position: relative; z-index: 10; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
   font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 19px; color: #fff; transition: color 0.3s; white-space: nowrap;
 }
-header nav > ul > li > a .nav-caret { font-size: 11px; line-height: 1; opacity: 0.75; transition: transform 0.25s ease; }
+header nav > ul > li > a .nav-caret { width: 0; height: 0; font-size: 0; line-height: 0; overflow: hidden; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; opacity: 0.8; transition: transform 0.25s ease; }
 header nav > ul > li:hover > a .nav-caret,
 header nav > ul > li:focus-within > a .nav-caret { transform: rotate(180deg); }
 header nav > ul > li:hover > a,
@@ -478,10 +478,10 @@ a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; b
 }
 
 /* =========================================================
-   [9-B. 태블릿 가로 보정 (901~1100px)]  ← 회사별 3메뉴(160px×3 + 패딩)가 901px 이상에서 넘치지 않도록 보정
+   [9-B. 태블릿 가로 보정 (901~1100px)]  ← 회사별 3메뉴(150px×3 + 패딩)가 901px 이상에서 넘치지 않도록 보정
    ========================================================= */
 @media screen and (min-width: 901px) and (max-width: 1100px) {
-  header nav > ul > li { width: 160px; }
+  header nav > ul > li { width: 150px; }
   header nav > ul > li > a { font-size: 16px; }
   header nav > ul > li > ul { width: 280px; }
 }
