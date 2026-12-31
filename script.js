@@ -12,7 +12,7 @@ if (mainSliderEl && typeof Swiper !== 'undefined') {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   mainSlider = new Swiper('.main-slider', {
-    loop: false,
+    loop: true,
     speed: reduceMotion ? 0 : 1600,
     autoplay: reduceMotion ? false : { delay: 5000, disableOnInteraction: false },
     grabCursor: true,
@@ -60,7 +60,7 @@ if (mainSliderEl && typeof Swiper !== 'undefined') {
     btn.addEventListener('click', function () {
       var idx = parseInt(this.getAttribute('data-slide-index'), 10);
       if (mainSlider.autoplay) mainSlider.autoplay.stop();
-      mainSlider.slideTo(idx);
+      mainSlider.slideToLoop(idx);
       setThumbActive(idx);
     });
   });
@@ -83,7 +83,7 @@ if (mainSliderEl && typeof Swiper !== 'undefined') {
   }
 
   mainSlider.on('slideChange', function () {
-    setThumbActive(mainSlider.activeIndex || 0);
+    setThumbActive(mainSlider.realIndex || 0);
   });
 }
 
