@@ -281,7 +281,8 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .health-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.2) 55%, rgba(15,23,42,0.75) 100%); z-index: 1; pointer-events: none; }
 .card-media-caption { position: relative; z-index: 2; background: rgba(15,23,42,0.72); padding: 9px 12px; border-radius: 6px; }
 .card-kicker { font-family: 'Paperlogy', sans-serif; font-size: 11px; letter-spacing: 0.08em; opacity: 0.9; display: block; margin-bottom: 2px; }
-.card-heading { font-family: 'Paperlogy', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.22; }
+.card-heading { font-family: 'Paperlogy', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.24; }
+.card-heading-sub { display: block; font-size: 13px; font-weight: 500; opacity: 0.88; letter-spacing: 0.02em; margin-top: 2px; }
 .health-card:hover .health-card-img { transform: scale(1.04); filter: brightness(0.8); }
 
 .health-card-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(15, 23, 42, 0.9); padding: 12px 15px; overflow: hidden; max-height: 44px; transition: max-height 0.38s ease; }
