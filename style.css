@@ -280,13 +280,13 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .health-card-img picture::before { content: ''; position: absolute; inset: 0; background-image: var(--bg-img, none); background-size: cover; background-position: center; background-repeat: no-repeat; filter: blur(10px) brightness(0.86) saturate(1.12); transform: scale(1.15); }
 .health-card-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center center; background: transparent; }
 .health-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.45) 0%, rgba(15,23,42,0.12) 50%, rgba(15,23,42,0.68) 100%); z-index: 1; pointer-events: none; }
-.card-media-caption { position: relative; z-index: 2; width: 100%; background: rgba(15,23,42,0.88); padding: 12px 16px; border-radius: 0; }
+.card-media-caption { position: relative; z-index: 2; margin: 12px 12px 0; width: calc(100% - 24px); background: rgba(15,23,42,0.88); padding: 11px 14px; border-radius: 6px; }
 .card-kicker { font-family: 'Paperlogy', sans-serif; font-size: 10.5px; letter-spacing: 0.08em; opacity: 0.9; display: block; margin-bottom: 2px; }
 .card-heading { font-family: 'Paperlogy', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; word-break: keep-all; }
 .card-heading-sub { display: block; font-size: 13px; font-weight: 500; opacity: 1; letter-spacing: 0.02em; margin-top: 2px; }
 .health-card:hover .health-card-img { transform: scale(1.04); filter: brightness(0.85); }
 
-.health-card-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(15, 23, 42, 0.9); padding: 12px 16px 14px; overflow: hidden; max-height: 44px; transition: max-height 0.36s ease; }
+.health-card-text { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3; background: rgba(15, 23, 42, 0.9); padding: 11px 14px 12px; border-radius: 6px; overflow: hidden; max-height: 44px; transition: max-height 0.36s ease; }
 .health-card-title { font-size: 15px; font-family: 'Paperlogy', sans-serif; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
 .health-card-detail { margin-top: 7px; font-size: 12.5px; line-height: 1.42; color: #f1f5f9; opacity: 0; transform: translateY(6px); transition: opacity 0.28s ease, transform 0.28s ease; word-break: keep-all; }
 .health-card-footer { margin-top: 9px; }
@@ -297,7 +297,7 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 
 /* 섹션 04 화이트 변형 스타일 */
 .section3 { padding: 65px 0 40px; }
-.section3 .health-card-text { background: rgba(255, 255, 255, 0.96); border-top: 1px solid #ececec; }
+.section3 .health-card-text { background: rgba(255, 255, 255, 0.96); border: 1px solid #ececec; }
 .section3 .health-card-title { color: #222; }
 .section3 .health-card-detail { color: #444; }
 
@@ -416,7 +416,7 @@ a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; b
 .exp-card-media .mock-ui { padding-right: 12px; }
 /* 섹션 02·03 롤업 카드: (연도 배지 제거 후 기본 여백 유지) */
 .health-card-img .year-badge { top: 30px; right: 30px; }
-.health-card-img .card-media-caption { padding-right: 12px; }
+.health-card-img .card-media-caption { padding-right: 14px; }
 
 /* myon.html 등 서브페이지 카드 액션 버튼 */
 .archive-card-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -469,7 +469,7 @@ a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; b
   .static-card-list .health-card:nth-of-type(1) { flex: 0 0 100%; width: 100%; }
   .static-card-list .health-card-img { height: auto; aspect-ratio: 16 / 10; }
   .card-media-caption { display: none; }
-  .health-card-text { position: static; max-height: none !important; padding: 12px 12px 14px !important; text-align: left; }
+  .health-card-text { position: static; max-height: none !important; padding: 12px 12px 14px !important; border-radius: 0; text-align: left; }
   .health-card-title { font-size: 15px; white-space: normal; }
   .health-card-detail { display: block !important; opacity: 1; transform: none; margin-top: 8px; font-size: 13px; }
   .health-card-footer { margin-top: 10px; }
