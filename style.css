@@ -295,6 +295,8 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .health-card-footer .read-btn:hover { background: #c81e32; color: #fff; }
 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
 .section2 .card-media-caption { height: 90px; display: flex; flex-direction: column; justify-content: center; }
+.section2 .health-card-text { height: 54px; max-height: 54px; padding: 9px 16px; }
+.health-card-kicker { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; line-height: 1.25; margin-bottom: 2px; }
 .section2 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
 .section3 .card-media-caption { height: 98px; display: flex; flex-direction: column; justify-content: center; background: rgba(255, 255, 255, 0.96); color: #1e293b; border: 1px solid #ececec; transition: background 0.25s ease; }
 .section3 .health-card:hover .card-media-caption { background: #ffffff; }
