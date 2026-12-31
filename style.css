@@ -292,12 +292,12 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .health-card-footer { margin-top: 9px; }
 .health-card-footer .read-btn { display: inline-flex; align-items: center; padding: 5px 12px; font-family: 'Paperlogy', sans-serif; font-weight: 500; font-size: 12.5px; border-radius: 3px; border: 1px solid #c81e32; color: #c81e32; background: #fff; transition: 0.2s; cursor: pointer; }
 .health-card-footer .read-btn:hover { background: #c81e32; color: #fff; }
-.health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); }
+.health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
 .section2 .card-media-caption { height: 90px; display: flex; flex-direction: column; justify-content: center; }
-.section2 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); }
+.section2 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
 .section3 .card-media-caption { height: 98px; display: flex; flex-direction: column; justify-content: center; background: rgba(255, 255, 255, 0.96); color: #1e293b; border: 1px solid #ececec; }
 .section3 .card-kicker { color: #475569; }
-.section3 .health-card:hover .health-card-text { height: calc(100% - 122px); max-height: calc(100% - 122px); }
+.section3 .health-card:hover .health-card-text { height: calc(100% - 122px); max-height: calc(100% - 122px); justify-content: center; }
 .health-card:hover .health-card-detail { opacity: 1; transform: translateY(0); }
 
 /* 섹션 04 화이트 변형 스타일 */
