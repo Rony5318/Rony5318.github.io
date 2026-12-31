@@ -284,7 +284,8 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .card-kicker { font-family: 'Paperlogy', sans-serif; font-size: 10.5px; letter-spacing: 0.08em; opacity: 0.9; display: block; margin-bottom: 2px; }
 .card-heading { font-family: 'Paperlogy', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; word-break: keep-all; }
 .card-heading-sub { display: block; font-size: 13px; font-weight: 500; opacity: 1; letter-spacing: 0.02em; margin-top: 2px; }
-.health-card:hover .health-card-img { transform: scale(1.04); filter: brightness(0.85); }
+.health-card:hover .health-card-img picture { transform: scale(1.04); filter: brightness(0.88); }
+.health-card-img picture { transition: transform 0.5s ease, filter 0.5s ease; }
 
 .health-card-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(15, 23, 42, 0.92); padding: 13px 16px; border-radius: 0; overflow: hidden; height: 46px; max-height: 46px; display: flex; flex-direction: column; justify-content: flex-start; transition: height 0.36s ease, max-height 0.36s ease; }
 .health-card-title { flex-shrink: 0; font-size: 15px; font-family: 'Paperlogy', sans-serif; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
@@ -295,7 +296,8 @@ header.subpage-header nav.nav { opacity: 1; visibility: visible; transform: tran
 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
 .section2 .card-media-caption { height: 90px; display: flex; flex-direction: column; justify-content: center; }
 .section2 .health-card:hover .health-card-text { height: calc(100% - 114px); max-height: calc(100% - 114px); justify-content: center; }
-.section3 .card-media-caption { height: 98px; display: flex; flex-direction: column; justify-content: center; background: rgba(255, 255, 255, 0.96); color: #1e293b; border: 1px solid #ececec; }
+.section3 .card-media-caption { height: 98px; display: flex; flex-direction: column; justify-content: center; background: rgba(255, 255, 255, 0.96); color: #1e293b; border: 1px solid #ececec; transition: background 0.25s ease; }
+.section3 .health-card:hover .card-media-caption { background: #ffffff; }
 .section3 .card-kicker { color: #475569; }
 .section3 .health-card:hover .health-card-text { height: calc(100% - 122px); max-height: calc(100% - 122px); justify-content: center; }
 .health-card:hover .health-card-detail { opacity: 1; transform: translateY(0); }
