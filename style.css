@@ -611,3 +611,56 @@ button.ed-thumb { cursor: pointer; }
   .highlight-media picture::before,
   .ed-thumb::before { background-image: var(--bg-img-m, var(--bg-img, none)); }
 }
+
+
+/* =========================================================
+   /* [13. 인포더·DMU 상단 중앙 cover 채우기 & 아카이브 카테고리 필터] */
+   ========================================================= */
+/* 마이온코리아(메인 섹션 01 & myon.html)는 추후 원본 통 이미지 교체를 위해 contain + 블러 유지 */
+.section2 .health-card-img img,
+.section3 .health-card-img img,
+body.page-infothe .ed-thumb img,
+body.page-dmu .ed-thumb img {
+  object-fit: cover;
+  object-position: center top;
+}
+.section2 .health-card-img picture::before,
+.section3 .health-card-img picture::before,
+body.page-infothe .ed-thumb::before,
+body.page-dmu .ed-thumb::before {
+  display: none;
+}
+
+/* 아카이브 상단 카테고리 필터 바 */
+.ed-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ed-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-family: 'Paperlogy', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.ed-filter-btn:hover {
+  border-color: #14284b;
+  color: #14284b;
+}
+.ed-filter-btn.is-active {
+  background: #14284b;
+  border-color: #14284b;
+  color: #fff;
+}
+.ed-card.is-filtered-out {
+  display: none !important;
+}

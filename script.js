@@ -345,3 +345,51 @@ if (archiveTabs.length > 0) {
   window.addEventListener('hashchange', syncTabFromHash);
   syncTabFromHash();
 }
+
+// [아카이브 카테고리 필터] (?cat=... 진입 및 버튼 클릭 연동)
+(function initArchiveCategoryFilter() {
+  var bar = document.querySelector('.ed-filter-bar');
+  if (!bar) return;
+  var buttons = Array.prototype.slice.call(bar.querySelectorAll('.ed-filter-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.ed-card[data-cat]'));
+  var countEl = document.querySelector('.ed-filter-count');
+
+  function applyCat(cat) {
+    var activeCat = cat || 'all';
+    var visible = 0;
+    cards.forEach(function (card) {
+      var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
+      var match = (activeCat === 'all') || cats.indexOf(activeCat) !== -1;
+      card.classList.toggle('is-filtered-out', !match);
+      if (match) visible += 1;
+    });
+    buttons.forEach(function (btn) {
+      var isAct = btn.getAttribute('data-filter') === activeCat;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+    if (countEl) {
+      countEl.textContent = activeCat === 'all'
+        ? countEl.getAttribute('data-all-label')
+        : ('선택 분류 ' + visible + '건');
+    }
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-filter') || 'all';
+      applyCat(cat);
+      if (window.history && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        if (cat === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      }
+    });
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var initial = params.get('cat') || 'all';
+  var valid = buttons.some(function (b) { return b.getAttribute('data-filter') === initial; });
+  applyCat(valid ? initial : 'all');
+})();
