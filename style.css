@@ -388,77 +388,28 @@ footer { background-color: #1c1a3f; color: #fff; padding: 42px 0; }
 a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; border-radius: 50%; background: #144884; color: #fff; display: none; align-items: center; justify-content: center; font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.2); z-index: 900; }
 
 /* =========================================================
-   [10. v2 3열×4세트 그리드 & 연도 배지 & 서브페이지 보강]
+   [10. v3 연도 배지 & 서브페이지 카드 액션]
+   - v1 섹션 01~03 고유 카드(.exp-card / .health-card) 위에 얹는 작은 연도 배지
    ========================================================= */
-.career-grid-section { padding: 64px 0 40px; }
-.career-grid-col-heads {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
-  margin-bottom: 14px; text-align: center;
-  font-family: 'Paperlogy', sans-serif; font-weight: 700; font-size: 16px; color: #1e293b;
-}
-.career-grid-col-heads span {
-  background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px;
-}
-.career-grid-v2 {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
-}
-.v2-card {
-  background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;
-  box-shadow: 0 6px 18px rgba(20, 40, 75, 0.05);
-  display: flex; flex-direction: column;
-}
-.v2-card-media {
-  position: relative; width: 100%; aspect-ratio: 16 / 10;
-  background: #0f172a; overflow: hidden; border: 0; padding: 0; display: block; cursor: pointer;
-}
-.v2-card-media picture,
-.v2-card-media img {
-  width: 100%; height: 100%; object-fit: cover; object-position: top center;
-  transition: transform 0.35s ease;
-}
-/* [v2 검수 반영] picture를 프레임에 절대 배치해 브라우저 간에도 16:10 프레임을 빈틈없이 채우도록 고정 */
-.v2-card-media picture { position: absolute; inset: 0; display: block; }
-.v2-card-media:hover img { transform: scale(1.04); }
-.v2-year-badge {
-  position: absolute; top: 10px; left: 10px; z-index: 2;
+.year-badge {
+  position: absolute; z-index: 4;
+  display: inline-flex; align-items: center; justify-content: center;
   font-family: 'Paperlogy', sans-serif; font-size: 12px; font-weight: 700;
-  color: #fff; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.03em;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  line-height: 1.2; letter-spacing: 0.03em; color: #fff;
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25); pointer-events: none;
 }
-.v2-year-badge.is-myon { background: #0f766e; }
-.v2-year-badge.is-infothe { background: #1d4ed8; }
-.v2-year-badge.is-dmu { background: #4338ca; }
+.year-badge.is-myon { background: #0f766e; }
+.year-badge.is-infothe { background: #1d4ed8; }
+.year-badge.is-dmu { background: #4338ca; }
+/* 섹션 01 아코디언 카드: 미디어 상단 mock-ui 우측 안쪽에 배치 */
+.exp-card-media .year-badge { top: 26px; right: 26px; }
+.exp-card-media .mock-ui { padding-right: 72px; }
+/* 섹션 02·03 롤업 카드: 상단 캡션 우측 안쪽에 배치 */
+.health-card-img .year-badge { top: 30px; right: 30px; }
+.health-card-img .card-media-caption { padding-right: 82px; }
 
-.v2-card-body {
-  padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1;
-}
-.v2-card-company {
-  font-family: 'Paperlogy', sans-serif; font-size: 12px; font-weight: 600; color: #64748b;
-}
-.v2-card-title {
-  font-family: 'Paperlogy', sans-serif; font-size: 18px; font-weight: 600;
-  color: #1e293b; line-height: 1.32;
-}
-.v2-card-desc {
-  font-size: 14px; color: #475569; line-height: 1.55; word-break: keep-all;
-}
-.v2-card-actions {
-  margin-top: auto; padding-top: 8px;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-}
-.v2-action-btn {
-  display: inline-flex; align-items: center; padding: 6px 14px;
-  font-family: 'Paperlogy', sans-serif; font-size: 13.5px; font-weight: 600;
-  border-radius: 4px; border: 1px solid #c81e32; background: #fff; color: #c81e32;
-  cursor: pointer; transition: 0.2s;
-}
-.v2-action-btn:hover { background: #c81e32; color: #fff; }
-.v2-archive-link {
-  font-family: 'Paperlogy', sans-serif; font-size: 13px; font-weight: 600; color: #144884;
-}
-.v2-archive-link:hover { text-decoration: underline; }
-
-/* myon.html 카드 액션 버튼 */
+/* myon.html 등 서브페이지 카드 액션 버튼 */
 .archive-card-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
 .archive-card-actions .read-btn {
   display: inline-flex; align-items: center; padding: 5px 12px;
@@ -466,11 +417,6 @@ a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; b
   border-radius: 4px; border: 1px solid #144884; color: #144884; background: #fff; cursor: pointer;
 }
 .archive-card-actions .read-btn:hover { background: #144884; color: #fff; }
-
-@media screen and (max-width: 900px) {
-  .career-grid-col-heads { display: none; }
-  .career-grid-v2 { grid-template-columns: 1fr; gap: 16px; }
-}
 
 /* =========================================================
    [9. 반응형 스타일 (900px 이하 모바일/태블릿)]
@@ -519,6 +465,8 @@ a.top { position: fixed; right: 28px; bottom: 36px; width: 54px; height: 54px; b
   .health-card-detail { display: block !important; opacity: 1; transform: none; margin-top: 8px; font-size: 13px; }
   .health-card-footer { margin-top: 10px; }
   .health-card-footer .read-btn { font-size: 13px; padding: 5px 12px; }
+  .exp-card-media .year-badge,
+  .health-card-img .year-badge { top: 10px; right: 10px; }
   .archive-summary-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
   .full-index-list { grid-template-columns: 1fr; }
   .highlight-grid,
