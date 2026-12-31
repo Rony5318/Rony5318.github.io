@@ -1,10 +1,9 @@
-<!-- dmu.html -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DMU 아카이브 | JongSung.Lee — Webzine &amp; Newsletter Portfolio</title>
+  <title>DMU 키오스크 · UI·UX 아카이브 | JongSung.Lee — Webzine &amp; Newsletter Portfolio</title>
 
   <!-- v2: 파비콘 (SVG data-URI · 404 방지) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314284b'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='28'%3EJL%3C/text%3E%3C/svg%3E" />
@@ -22,8 +21,8 @@
 
   <!-- =========================================================
        [헤더 & 상단 고정 내비게이션]
-       - 서브페이지에서는 .subpage-header 클래스를 유지합니다.
-       - 02 현대자동차, 10 한국아나운서클럽은 라이트박스 트리거로 연결합니다.
+       - 메뉴는 회사별 3개(마이온코리아 · 인포더 · DMU)로 구성합니다.
+       - 현재 페이지에 해당하는 메뉴에 is-current-page / aria-current="page"를 표시합니다.
        ========================================================= -->
   <header id="siteHeader" class="subpage-header">
     <h1 class="main"><a href="index.html">JongSung.Lee <span class="vol-badge">PORTFOLIO</span></a></h1>
@@ -33,52 +32,41 @@
       <span></span><span></span><span></span>
     </button>
 
-    <!-- PC 상단 드롭다운 메뉴 -->
+    <!-- PC 상단 드롭다운 메뉴 (회사별 3메뉴) -->
     <nav class="nav" aria-label="주요 메뉴">
       <ul>
-        <!-- 카테고리 1 -->
+        <!-- 회사 메뉴 1: 마이온코리아 -->
         <li>
-          <a href="myon.html">기업 · 협회</a>
+          <a href="myon.html">마이온코리아<span class="nav-caret" aria-hidden="true">▾</span></a>
           <ul>
-            <li><a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener"><span>01. 스카이라이프</span></a></li>
-            <li><button type="button" class="nav-lightbox-btn" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷"><span>02. 현대자동차 (아카이브)</span></button></li>
-            <li><a href="https://webzine.mynewsletter.co.kr/newsletter/kcha/202409/main.html" target="_blank" rel="noopener"><span>03. 대한병원행정관리자협회</span></a></li>
-          </ul>
-        </li>
-        <!-- 카테고리 2 -->
-        <li>
-          <a href="myon.html">기관 · 혁신</a>
-          <ul>
+            <li><a href="myon.html" class="nav-all-link"><span>전체 12건 + 준비 중 2건</span></a></li>
+            <li><a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener"><span>01. 스카이라이프 웹 매거진</span></a></li>
+            <li><button type="button" class="nav-lightbox-btn" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷"><span>02. 현대자동차 내부회계관리제도</span></button></li>
             <li><a href="https://myonkorea.wixsite.com/koreatech" target="_blank" rel="noopener"><span>04. 한국기술교육대 능력개발교육원</span></a></li>
-            <li><a href="https://webzine.mynewsletter.co.kr/newsletter/sand/202503_2/sand_newsletter_202503_2.html" target="_blank" rel="noopener"><span>05. 샌드연구소</span></a></li>
-            <li><a href="https://webzine.mynewsletter.co.kr/newsletter/ccei/202410/main_202410.html" target="_blank" rel="noopener"><span>06. 경북창조경제혁신센터</span></a></li>
+            <li><button type="button" class="nav-lightbox-btn" data-lightbox-file="myon-10_annaclub-webzine" data-lightbox-title="10. 한국아나운서클럽 웹진" data-lightbox-alt="한국아나운서클럽 웹진 아카이브 스크린샷"><span>10. 한국아나운서클럽 웹진</span></button></li>
+            <li><a href="myon.html#myon-upcoming"><span>준비 중 2건 · UPCOMING</span></a></li>
           </ul>
         </li>
-        <!-- 카테고리 3 -->
+        <!-- 회사 메뉴 2: 인포더 -->
         <li>
-          <a href="myon.html">대학 · 의료</a>
+          <a href="infothe.html">인포더<span class="nav-caret" aria-hidden="true">▾</span></a>
           <ul>
-            <li><a href="https://www.myonlinenews.net/snubiz-202403" target="_blank" rel="noopener"><span>07. 서울대 경영대학(원)</span></a></li>
-            <li><a href="https://webzine.mynewsletter.co.kr/newsletter/logitop/202505/main_850.html" target="_blank" rel="noopener"><span>08. 글로벌로지탑</span></a></li>
-            <li><a href="https://webzine.mynewsletter.co.kr/newsletter/kuah/202505/main.html" target="_blank" rel="noopener"><span>09. 고려대 안암병원</span></a></li>
+            <li><a href="infothe.html" class="nav-all-link"><span>아카이브 전체 · 12건</span></a></li>
+            <li><a href="infothe.html#infothe-02"><span>02. 세계보안 엑스포 홈페이지</span></a></li>
+            <li><a href="infothe.html#infothe-03"><span>03. 전자정부솔루션페어 홈페이지</span></a></li>
+            <li><a href="infothe.html#infothe-04"><span>04. 개인정보보호 페어 홈페이지</span></a></li>
+            <li><a href="infothe.html#infothe-07"><span>07. 세계보안 엑스포 뉴스레터</span></a></li>
           </ul>
         </li>
-        <!-- 카테고리 4 -->
+        <!-- 회사 메뉴 3: DMU -->
         <li>
-          <a href="myon.html">문화 · 아카이브</a>
+          <a href="dmu.html" class="is-current-page" aria-current="page">DMU<span class="nav-caret" aria-hidden="true">▾</span></a>
           <ul>
-            <li><button type="button" class="nav-lightbox-btn" data-lightbox-file="myon-10_annaclub-webzine" data-lightbox-title="10. 한국아나운서클럽 웹진" data-lightbox-alt="한국아나운서클럽 웹진 아카이브 스크린샷"><span>10. 한국아나운서클럽 (아카이브)</span></button></li>
-            <li><a href="https://www.myonlinenews.net/greentable8th" target="_blank" rel="noopener"><span>11. 식생활지원센터</span></a></li>
-            <li><a href="https://myonkorea.wixsite.com/gwnu" target="_blank" rel="noopener"><span>12. 강릉원주대학교</span></a></li>
-          </ul>
-        </li>
-        <!-- 카테고리 5: 경력 아카이브 -->
-        <li>
-          <a href="myon.html" class="is-current-page" aria-current="page">05. 경력 아카이브</a>
-          <ul>
-            <li><a href="myon.html"><span>마이온코리아 (2023~)</span></a></li>
-            <li><a href="infothe.html"><span>인포더 (2014~15)</span></a></li>
-            <li><a href="dmu.html" class="is-current-page" aria-current="page"><span>DMU (2012~13)</span></a></li>
+            <li><a href="dmu.html" class="nav-all-link"><span>아카이브 전체 · 18건</span></a></li>
+            <li><a href="dmu.html#dmu-01"><span>01. 10T 탁상형 발권기</span></a></li>
+            <li><a href="dmu.html#dmu-04"><span>04. 인천국제공항 17T 발권기</span></a></li>
+            <li><a href="dmu.html#dmu-10"><span>10. 종합정보 TV 통합화면</span></a></li>
+            <li><a href="dmu.html#dmu-14"><span>14. 순번 표시화면 (병원)</span></a></li>
           </ul>
         </li>
       </ul>
@@ -87,317 +75,492 @@
 
   <!-- =========================================================
        [모바일 전체화면 메뉴 오버레이]
-       - PC 헤더 메뉴와 항목을 동일하게 유지합니다.
+       - PC 헤더 메뉴와 동일하게 회사별 3개 구획(마이온코리아 · 인포더 · DMU)으로 유지합니다.
        ========================================================= -->
   <div class="fullmenu-overlay" id="fullMenuOverlay" role="dialog" aria-modal="true" aria-label="전체 메뉴">
     <button type="button" class="fullmenu-close" id="closeFullMenu" aria-label="전체메뉴 닫기"><span></span><span></span></button>
     <div class="fullmenu-grid">
       <div class="fullmenu-col">
-        <h3>01. 기업 · 협회</h3>
+        <h3>마이온코리아 · 2023~</h3>
+        <a href="myon.html" class="fullmenu-all">아카이브 전체 · 12건 (+ 준비 중 2건)</a>
         <a href="https://myonkorea.wixsite.com/skylife" target="_blank" rel="noopener">01. 스카이라이프 웹 매거진</a>
         <button type="button" class="fullmenu-lightbox-btn" data-lightbox-file="myon-02_hyundai-icfr-newsletter" data-lightbox-title="02. 현대자동차 내부회계관리제도 뉴스레터" data-lightbox-alt="현대자동차 내부회계관리제도 뉴스레터 아카이브 스크린샷">02. 현대자동차 내부회계관리제도 (이미지 보기)</button>
-        <a href="https://webzine.mynewsletter.co.kr/newsletter/kcha/202409/main.html" target="_blank" rel="noopener">03. 대한병원행정관리자협회 뉴스레터</a>
-      </div>
-      <div class="fullmenu-col">
-        <h3>02. 기관 · 혁신</h3>
         <a href="https://myonkorea.wixsite.com/koreatech" target="_blank" rel="noopener">04. 한국기술교육대 능력개발교육원</a>
-        <a href="https://webzine.mynewsletter.co.kr/newsletter/sand/202503_2/sand_newsletter_202503_2.html" target="_blank" rel="noopener">05. 샌드연구소 뉴스레터</a>
-        <a href="https://webzine.mynewsletter.co.kr/newsletter/ccei/202410/main_202410.html" target="_blank" rel="noopener">06. 경북창조경제혁신센터 웹진</a>
-      </div>
-      <div class="fullmenu-col">
-        <h3>03. 대학 · 의료</h3>
-        <a href="https://www.myonlinenews.net/snubiz-202403" target="_blank" rel="noopener">07. 서울대학교 경영대학(원) 뉴스레터</a>
-        <a href="https://webzine.mynewsletter.co.kr/newsletter/logitop/202505/main_850.html" target="_blank" rel="noopener">08. 글로벌로지탑 뉴스레터</a>
-        <a href="https://webzine.mynewsletter.co.kr/newsletter/kuah/202505/main.html" target="_blank" rel="noopener">09. 고려대학교 안암병원 뉴스레터</a>
-      </div>
-      <div class="fullmenu-col">
-        <h3>04. 문화 · 아카이브</h3>
         <button type="button" class="fullmenu-lightbox-btn" data-lightbox-file="myon-10_annaclub-webzine" data-lightbox-title="10. 한국아나운서클럽 웹진" data-lightbox-alt="한국아나운서클럽 웹진 아카이브 스크린샷">10. 한국아나운서클럽 웹진 (이미지 보기)</button>
-        <a href="https://www.myonlinenews.net/greentable8th" target="_blank" rel="noopener">11. 농림축산식품 식생활지원센터</a>
-        <a href="https://myonkorea.wixsite.com/gwnu" target="_blank" rel="noopener">12. 강릉원주대학교 공모전 전시 사이트</a>
-        <h3 class="fullmenu-sub-heading">05. 경력 아카이브</h3>
-        <a href="myon.html">마이온코리아 12건 (2023~)</a>
-        <a href="infothe.html">인포더 12건 (2014~15)</a>
-        <a href="dmu.html" class="is-current-page" aria-current="page">DMU 18건 (2012~13)</a>
+        <h3 class="fullmenu-sub-heading">준비 중 · UPCOMING</h3>
+        <a href="myon.html#myon-upcoming">차밥스 — 전기차 충전허브 서비스 앱</a>
+        <a href="myon.html#myon-upcoming">해외 봉사활동 뉴스레터 웹진</a>
+      </div>
+      <div class="fullmenu-col">
+        <h3>인포더 · 2014~15</h3>
+        <a href="infothe.html" class="fullmenu-all">아카이브 전체 · 12건</a>
+        <a href="infothe.html#infothe-02">02. 세계보안 엑스포 홈페이지</a>
+        <a href="infothe.html#infothe-03">03. 전자정부솔루션페어 홈페이지</a>
+        <a href="infothe.html#infothe-04">04. 개인정보보호 페어 홈페이지</a>
+        <a href="infothe.html#infothe-07">07. 세계보안 엑스포 참가안내 뉴스레터</a>
+      </div>
+      <div class="fullmenu-col">
+        <h3>DMU · 2012~13</h3>
+        <a href="dmu.html" class="fullmenu-all is-current-page" aria-current="page">아카이브 전체 · 18건</a>
+        <a href="dmu.html#dmu-01">01. 10T 탁상형 발권기(자동발권)</a>
+        <a href="dmu.html#dmu-04">04. 인천국제공항 17T 스탠드형 발권기</a>
+        <a href="dmu.html#dmu-10">10. 종합정보 솔루션 TV 통합화면(기업)</a>
+        <a href="dmu.html#dmu-14">14. 순번 표시화면(병원)</a>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       [메인 콘텐츠: DMU 아카이브 18건]
-       - ㈜DMU 2012.04~2013.12 · 발권기 키오스크·창구 모니터·종합정보 TV 등 18건
-       - 썸네일 클릭 시 script.js [5] 공용 라이트박스로 확대
+       [메인 콘텐츠: DMU 키오스크 · UI·UX 아카이브]
+       - 에디토리얼 레이아웃 (분류 라벨 → 타이틀 → 부제 → 리드/메타 → 해시태그 → 설명문 → 카드 그리드 → 이전/다음)
+       - 카드 썸네일 클릭 시 script.js [5] 공용 라이트박스로 확대
        ========================================================= -->
-  <main class="archive-main">
-    <div class="wrapper_menu">
-      <!-- [아카이브 회사 전환 링크] -->
-      <div class="archive-tablist">
-        <a href="myon.html" class="archive-tab">마이온코리아 12건 (2023~)</a>
-        <a href="infothe.html" class="archive-tab">인포더 12건 (2014~15)</a>
-        <a href="dmu.html" class="archive-tab" aria-current="page">DMU 18건 (2012~13)</a>
-      </div>
-      <!-- [아카이브 인트로] -->
-      <div class="archive-intro">
-        <h1>DMU 아카이브</h1>
-        <p>㈜DMU(2012.04~2013.12)에서 10~22인치 발권기·창구 모니터·종합정보 TV 등 키오스크·UI·UX 화면 18건을 디자인한 기록입니다.</p>
+  <main class="ed-main">
+    <div class="ed-container">
+
+      <!-- [에디토리얼 헤더] -->
+      <div class="ed-hero">
+        <span class="ed-kicker">DMU · 2012~2013</span>
+        <h1 class="ed-title">DMU 키오스크 · UI·UX 아카이브</h1>
+        <p class="ed-subtitle">은행·병원·공항의 발권기와 안내 디스플레이 UI·UX를 디자인했습니다.</p>
       </div>
 
-      <p class="archive-panel-meta">㈜DMU · 2012.04~2013.12 · 발권기 키오스크·창구 모니터·종합정보 TV 등 18건</p>
+      <!-- [리드/메타] -->
+      <div class="ed-lead-wrap">
+        <p class="ed-lead">2012년 4월부터 2013년 12월까지 ㈜DMU에서 10~22인치 발권기, 창구 모니터, 종합정보 TV, 순번 표시화면, 홍보용 DID 등 키오스크 UI·UX 화면 18건을 디자인한 기록입니다. 농협·삼성전자·인천국제공항·병원 등 실제 납품 현장과 기기 사양에 맞춰 화면을 만들었습니다.</p>
 
-      <div class="archive-grid">
+        <dl class="ed-meta">
+          <div class="ed-meta-item">
+            <dt class="ed-meta-label">기간</dt>
+            <dd class="ed-meta-value">2012.04 ~ 2013.12</dd>
+          </div>
+          <div class="ed-meta-item">
+            <dt class="ed-meta-label">담당 역할</dt>
+            <dd class="ed-meta-value">키오스크 UI·UX 디자인</dd>
+          </div>
+          <div class="ed-meta-item">
+            <dt class="ed-meta-label">수록 건수</dt>
+            <dd class="ed-meta-value">18건</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- [해시태그] -->
+      <div class="ed-chips" aria-label="핵심 키워드">
+        <span class="ed-chip">#키오스크</span>
+        <span class="ed-chip">#UI·UX</span>
+        <span class="ed-chip">#발권기</span>
+        <span class="ed-chip">#디스플레이</span>
+        <span class="ed-chip">#병원·금융</span>
+      </div>
+
+      <!-- [전체 프로젝트 섹션] -->
+      <section class="ed-section" aria-labelledby="edWorksTitle">
+
+        <!-- [설명문] -->
+        <div class="ed-note">
+          <p>DMU의 프로젝트는 은행·병원·공공기관·공항에 납품되는 발권기와 창구 모니터, 종합정보 TV, 순번 표시화면 등 키오스크 화면 18건입니다. 기기 크기와 설치 현장의 동선을 고려해 큰 글자와 단계별 안내를 중심으로 UI·UX를 구성했습니다.</p>
+        </div>
+
+        <div class="ed-section-head">
+          <span class="ed-section-label">ALL WORKS</span>
+          <h2 class="ed-section-title" id="edWorksTitle">전체 18건</h2>
+        </div>
+
+        <div class="ed-grid">
         <!-- DMU 01 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-01_10t-auto-nonghyup" data-lightbox-title="10T 탁상형 발권기(자동발권) 디자인 01" data-lightbox-alt="10T 탁상형 발권기(자동발권) 디자인 01 화면 스크린샷">
+        <article class="ed-card" id="dmu-01">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-01_10t-auto-nonghyup" data-lightbox-title="10T 탁상형 발권기(자동발권) 디자인 01" data-lightbox-alt="10T 탁상형 발권기(자동발권) 디자인 01 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-01_10t-auto-nonghyup.webp" type="image/webp" />
               <img src="images/pc/dmu-01_10t-auto-nonghyup.webp" alt="10T 탁상형 발권기(자동발권) 디자인 01 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 01</span><span>10인치 발권기</span></div>
-            <h3 class="archive-card-title">10T 탁상형 발권기(자동발권) 디자인 01</h3>
-            <p class="archive-card-client">납품처 · 농협·새마을금고·수협·신협·전북은행 등</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 01</span>
+              <span>10인치 발권기</span>
+            </div>
+            <h3 class="ed-card-title">10T 탁상형 발권기(자동발권) 디자인 01</h3>
+            <p class="ed-card-desc">납품처 · 농협·새마을금고·수협·신협·전북은행 등</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-01_10t-auto-nonghyup" data-lightbox-title="10T 탁상형 발권기(자동발권) 디자인 01" data-lightbox-alt="10T 탁상형 발권기(자동발권) 디자인 01 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 02 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-02_10t-auto-skt" data-lightbox-title="10T 탁상형 발권기(자동발권) 디자인 02" data-lightbox-alt="10T 탁상형 발권기(자동발권) 디자인 02 화면 스크린샷">
+        <article class="ed-card" id="dmu-02">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-02_10t-auto-skt" data-lightbox-title="10T 탁상형 발권기(자동발권) 디자인 02" data-lightbox-alt="10T 탁상형 발권기(자동발권) 디자인 02 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-02_10t-auto-skt.webp" type="image/webp" />
               <img src="images/pc/dmu-02_10t-auto-skt.webp" alt="10T 탁상형 발권기(자동발권) 디자인 02 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 02</span><span>10인치 발권기</span></div>
-            <h3 class="archive-card-title">10T 탁상형 발권기(자동발권) 디자인 02</h3>
-            <p class="archive-card-client">납품처 · SKT·인천 운전면허시험장·아라동 주민센터 등</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 02</span>
+              <span>10인치 발권기</span>
+            </div>
+            <h3 class="ed-card-title">10T 탁상형 발권기(자동발권) 디자인 02</h3>
+            <p class="ed-card-desc">납품처 · SKT·인천 운전면허시험장·아라동 주민센터 등</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-02_10t-auto-skt" data-lightbox-title="10T 탁상형 발권기(자동발권) 디자인 02" data-lightbox-alt="10T 탁상형 발권기(자동발권) 디자인 02 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 03 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-03_10t-group1-samsung-mg" data-lightbox-title="10T 탁상형 발권기(1그룹) 디자인 05" data-lightbox-alt="10T 탁상형 발권기(1그룹) 디자인 05 화면 스크린샷">
+        <article class="ed-card" id="dmu-03">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-03_10t-group1-samsung-mg" data-lightbox-title="10T 탁상형 발권기(1그룹) 디자인 05" data-lightbox-alt="10T 탁상형 발권기(1그룹) 디자인 05 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-03_10t-group1-samsung-mg.webp" type="image/webp" />
               <img src="images/pc/dmu-03_10t-group1-samsung-mg.webp" alt="10T 탁상형 발권기(1그룹) 디자인 05 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 03</span><span>10인치 발권기</span></div>
-            <h3 class="archive-card-title">10T 탁상형 발권기(1그룹) 디자인 05</h3>
-            <p class="archive-card-client">납품처 · 삼성전자·새마을금고</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 03</span>
+              <span>10인치 발권기</span>
+            </div>
+            <h3 class="ed-card-title">10T 탁상형 발권기(1그룹) 디자인 05</h3>
+            <p class="ed-card-desc">납품처 · 삼성전자·새마을금고</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-03_10t-group1-samsung-mg" data-lightbox-title="10T 탁상형 발권기(1그룹) 디자인 05" data-lightbox-alt="10T 탁상형 발권기(1그룹) 디자인 05 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 04 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-04_17t-incheon-airport" data-lightbox-title="17T 스탠드형 발권기(기타 6그룹)" data-lightbox-alt="17T 스탠드형 발권기(기타 6그룹) 화면 스크린샷">
+        <article class="ed-card" id="dmu-04">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-04_17t-incheon-airport" data-lightbox-title="17T 스탠드형 발권기(기타 6그룹)" data-lightbox-alt="17T 스탠드형 발권기(기타 6그룹) 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-04_17t-incheon-airport.webp" type="image/webp" />
               <img src="images/pc/dmu-04_17t-incheon-airport.webp" alt="17T 스탠드형 발권기(기타 6그룹) 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 04</span><span>17인치 발권기</span></div>
-            <h3 class="archive-card-title">17T 스탠드형 발권기(기타 6그룹)</h3>
-            <p class="archive-card-client">납품처 · 인천국제공항</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 04</span>
+              <span>17인치 발권기</span>
+            </div>
+            <h3 class="ed-card-title">17T 스탠드형 발권기(기타 6그룹)</h3>
+            <p class="ed-card-desc">납품처 · 인천국제공항</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-04_17t-incheon-airport" data-lightbox-title="17T 스탠드형 발권기(기타 6그룹)" data-lightbox-alt="17T 스탠드형 발권기(기타 6그룹) 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 05 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-05_17t-seoul-immigration" data-lightbox-title="17T 스탠드형 발권기(기타 4·5그룹)" data-lightbox-alt="17T 스탠드형 발권기(기타 4·5그룹) 화면 스크린샷">
+        <article class="ed-card" id="dmu-05">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-05_17t-seoul-immigration" data-lightbox-title="17T 스탠드형 발권기(기타 4·5그룹)" data-lightbox-alt="17T 스탠드형 발권기(기타 4·5그룹) 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-05_17t-seoul-immigration.webp" type="image/webp" />
               <img src="images/pc/dmu-05_17t-seoul-immigration.webp" alt="17T 스탠드형 발권기(기타 4·5그룹) 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 05</span><span>17인치 발권기</span></div>
-            <h3 class="archive-card-title">17T 스탠드형 발권기(기타 4·5그룹)</h3>
-            <p class="archive-card-client">납품처 · 서울 출입국관리사무소</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 05</span>
+              <span>17인치 발권기</span>
+            </div>
+            <h3 class="ed-card-title">17T 스탠드형 발권기(기타 4·5그룹)</h3>
+            <p class="ed-card-desc">납품처 · 서울 출입국관리사무소</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-05_17t-seoul-immigration" data-lightbox-title="17T 스탠드형 발권기(기타 4·5그룹)" data-lightbox-alt="17T 스탠드형 발권기(기타 4·5그룹) 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 06 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-06_22t-yangsan-pusan-hospital" data-lightbox-title="22T 스탠드형 발권기(3·4그룹)" data-lightbox-alt="22T 스탠드형 발권기(3·4그룹) 화면 스크린샷">
+        <article class="ed-card" id="dmu-06">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-06_22t-yangsan-pusan-hospital" data-lightbox-title="22T 스탠드형 발권기(3·4그룹)" data-lightbox-alt="22T 스탠드형 발권기(3·4그룹) 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-06_22t-yangsan-pusan-hospital.webp" type="image/webp" />
               <img src="images/pc/dmu-06_22t-yangsan-pusan-hospital.webp" alt="22T 스탠드형 발권기(3·4그룹) 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 06</span><span>22인치 세로형 발권기</span></div>
-            <h3 class="archive-card-title">22T 스탠드형 발권기(3·4그룹)</h3>
-            <p class="archive-card-client">납품처 · 양산 부산대병원</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 06</span>
+              <span>22인치 세로형 발권기</span>
+            </div>
+            <h3 class="ed-card-title">22T 스탠드형 발권기(3·4그룹)</h3>
+            <p class="ed-card-desc">납품처 · 양산 부산대병원</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-06_22t-yangsan-pusan-hospital" data-lightbox-title="22T 스탠드형 발권기(3·4그룹)" data-lightbox-alt="22T 스탠드형 발권기(3·4그룹) 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 07 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-07_22t-ktf" data-lightbox-title="22T 스탠드형 발권기(5그룹)" data-lightbox-alt="22T 스탠드형 발권기(5그룹) 화면 스크린샷">
+        <article class="ed-card" id="dmu-07">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-07_22t-ktf" data-lightbox-title="22T 스탠드형 발권기(5그룹)" data-lightbox-alt="22T 스탠드형 발권기(5그룹) 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-07_22t-ktf.webp" type="image/webp" />
               <img src="images/pc/dmu-07_22t-ktf.webp" alt="22T 스탠드형 발권기(5그룹) 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 07</span><span>22인치 세로형 발권기</span></div>
-            <h3 class="archive-card-title">22T 스탠드형 발권기(5그룹)</h3>
-            <p class="archive-card-client">납품처 · KTF</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 07</span>
+              <span>22인치 세로형 발권기</span>
+            </div>
+            <h3 class="ed-card-title">22T 스탠드형 발권기(5그룹)</h3>
+            <p class="ed-card-desc">납품처 · KTF</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-07_22t-ktf" data-lightbox-title="22T 스탠드형 발권기(5그룹)" data-lightbox-alt="22T 스탠드형 발권기(5그룹) 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 08 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-08_counter-bundang-hospital" data-lightbox-title="LCD 창구 모니터(단방향) 디자인 01" data-lightbox-alt="LCD 창구 모니터(단방향) 디자인 01 화면 스크린샷">
+        <article class="ed-card" id="dmu-08">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-08_counter-bundang-hospital" data-lightbox-title="LCD 창구 모니터(단방향) 디자인 01" data-lightbox-alt="LCD 창구 모니터(단방향) 디자인 01 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-08_counter-bundang-hospital.webp" type="image/webp" />
               <img src="images/pc/dmu-08_counter-bundang-hospital.webp" alt="LCD 창구 모니터(단방향) 디자인 01 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 08</span><span>창구용 모니터</span></div>
-            <h3 class="archive-card-title">LCD 창구 모니터(단방향) 디자인 01</h3>
-            <p class="archive-card-client">납품처 · 분당서울대병원·서울대 암병원 등</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 08</span>
+              <span>창구용 모니터</span>
+            </div>
+            <h3 class="ed-card-title">LCD 창구 모니터(단방향) 디자인 01</h3>
+            <p class="ed-card-desc">납품처 · 분당서울대병원·서울대 암병원 등</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-08_counter-bundang-hospital" data-lightbox-title="LCD 창구 모니터(단방향) 디자인 01" data-lightbox-alt="LCD 창구 모니터(단방향) 디자인 01 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 09 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-09_counter-kdb-bank" data-lightbox-title="LCD 창구 모니터(단방향) 디자인 03" data-lightbox-alt="LCD 창구 모니터(단방향) 디자인 03 화면 스크린샷">
+        <article class="ed-card" id="dmu-09">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-09_counter-kdb-bank" data-lightbox-title="LCD 창구 모니터(단방향) 디자인 03" data-lightbox-alt="LCD 창구 모니터(단방향) 디자인 03 화면 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-09_counter-kdb-bank.webp" type="image/webp" />
               <img src="images/pc/dmu-09_counter-kdb-bank.webp" alt="LCD 창구 모니터(단방향) 디자인 03 화면 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 09</span><span>창구용 모니터</span></div>
-            <h3 class="archive-card-title">LCD 창구 모니터(단방향) 디자인 03</h3>
-            <p class="archive-card-client">납품처 · KDB산업은행</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 09</span>
+              <span>창구용 모니터</span>
+            </div>
+            <h3 class="ed-card-title">LCD 창구 모니터(단방향) 디자인 03</h3>
+            <p class="ed-card-desc">납품처 · KDB산업은행</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-09_counter-kdb-bank" data-lightbox-title="LCD 창구 모니터(단방향) 디자인 03" data-lightbox-alt="LCD 창구 모니터(단방향) 디자인 03 화면 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 10 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-10_tv-samsung-electronics" data-lightbox-title="종합정보 솔루션 TV 통합화면(기업)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(기업) 삼성전자 스크린샷">
+        <article class="ed-card" id="dmu-10">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-10_tv-samsung-electronics" data-lightbox-title="종합정보 솔루션 TV 통합화면(기업)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(기업) 삼성전자 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-10_tv-samsung-electronics.webp" type="image/webp" />
               <img src="images/pc/dmu-10_tv-samsung-electronics.webp" alt="종합정보 솔루션 TV 통합화면(기업) 삼성전자 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 10</span><span>종합정보 TV</span></div>
-            <h3 class="archive-card-title">종합정보 솔루션 TV 통합화면(기업)</h3>
-            <p class="archive-card-client">납품처 · 삼성전자</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 10</span>
+              <span>종합정보 TV</span>
+            </div>
+            <h3 class="ed-card-title">종합정보 솔루션 TV 통합화면(기업)</h3>
+            <p class="ed-card-desc">납품처 · 삼성전자</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-10_tv-samsung-electronics" data-lightbox-title="종합정보 솔루션 TV 통합화면(기업)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(기업) 삼성전자 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 11 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-11_tv-incheon-airport" data-lightbox-title="종합정보 솔루션 TV 통합화면(기업)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(기업) 인천국제공항 스크린샷">
+        <article class="ed-card" id="dmu-11">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-11_tv-incheon-airport" data-lightbox-title="종합정보 솔루션 TV 통합화면(기업)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(기업) 인천국제공항 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-11_tv-incheon-airport.webp" type="image/webp" />
               <img src="images/pc/dmu-11_tv-incheon-airport.webp" alt="종합정보 솔루션 TV 통합화면(기업) 인천국제공항 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 11</span><span>종합정보 TV</span></div>
-            <h3 class="archive-card-title">종합정보 솔루션 TV 통합화면(기업)</h3>
-            <p class="archive-card-client">납품처 · 인천국제공항</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 11</span>
+              <span>종합정보 TV</span>
+            </div>
+            <h3 class="ed-card-title">종합정보 솔루션 TV 통합화면(기업)</h3>
+            <p class="ed-card-desc">납품처 · 인천국제공항</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-11_tv-incheon-airport" data-lightbox-title="종합정보 솔루션 TV 통합화면(기업)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(기업) 인천국제공항 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 12 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-12_tv-jongno-district" data-lightbox-title="종합정보 솔루션 TV 통합화면(관공서·금융)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(관공서·금융) 종로구청 스크린샷">
+        <article class="ed-card" id="dmu-12">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-12_tv-jongno-district" data-lightbox-title="종합정보 솔루션 TV 통합화면(관공서·금융)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(관공서·금융) 종로구청 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-12_tv-jongno-district.webp" type="image/webp" />
               <img src="images/pc/dmu-12_tv-jongno-district.webp" alt="종합정보 솔루션 TV 통합화면(관공서·금융) 종로구청 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 12</span><span>종합정보 TV</span></div>
-            <h3 class="archive-card-title">종합정보 솔루션 TV 통합화면(관공서·금융)</h3>
-            <p class="archive-card-client">납품처 · 종로구청</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 12</span>
+              <span>종합정보 TV</span>
+            </div>
+            <h3 class="ed-card-title">종합정보 솔루션 TV 통합화면(관공서·금융)</h3>
+            <p class="ed-card-desc">납품처 · 종로구청</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-12_tv-jongno-district" data-lightbox-title="종합정보 솔루션 TV 통합화면(관공서·금융)" data-lightbox-alt="종합정보 솔루션 TV 통합화면(관공서·금융) 종로구청 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 13 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-13_queue-lg" data-lightbox-title="순번 표시화면(기업)" data-lightbox-alt="순번 표시화면(기업) LG 스크린샷">
+        <article class="ed-card" id="dmu-13">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-13_queue-lg" data-lightbox-title="순번 표시화면(기업)" data-lightbox-alt="순번 표시화면(기업) LG 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-13_queue-lg.webp" type="image/webp" />
               <img src="images/pc/dmu-13_queue-lg.webp" alt="순번 표시화면(기업) LG 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 13</span><span>순번표시 모니터·TV</span></div>
-            <h3 class="archive-card-title">순번 표시화면(기업)</h3>
-            <p class="archive-card-client">납품처 · LG</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 13</span>
+              <span>순번표시 모니터·TV</span>
+            </div>
+            <h3 class="ed-card-title">순번 표시화면(기업)</h3>
+            <p class="ed-card-desc">납품처 · LG</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-13_queue-lg" data-lightbox-title="순번 표시화면(기업)" data-lightbox-alt="순번 표시화면(기업) LG 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 14 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-14_queue-samsung-seoul-hospital" data-lightbox-title="순번 표시화면(병원)" data-lightbox-alt="순번 표시화면(병원) 삼성서울병원 스크린샷">
+        <article class="ed-card" id="dmu-14">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-14_queue-samsung-seoul-hospital" data-lightbox-title="순번 표시화면(병원)" data-lightbox-alt="순번 표시화면(병원) 삼성서울병원 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-14_queue-samsung-seoul-hospital.webp" type="image/webp" />
               <img src="images/pc/dmu-14_queue-samsung-seoul-hospital.webp" alt="순번 표시화면(병원) 삼성서울병원 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 14</span><span>순번표시 모니터·TV</span></div>
-            <h3 class="archive-card-title">순번 표시화면(병원)</h3>
-            <p class="archive-card-client">납품처 · 삼성서울병원</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 14</span>
+              <span>순번표시 모니터·TV</span>
+            </div>
+            <h3 class="ed-card-title">순번 표시화면(병원)</h3>
+            <p class="ed-card-desc">납품처 · 삼성서울병원</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-14_queue-samsung-seoul-hospital" data-lightbox-title="순번 표시화면(병원)" data-lightbox-alt="순번 표시화면(병원) 삼성서울병원 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 15 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-15_did-nonghyup" data-lightbox-title="홍보용 DID 화면(금융)" data-lightbox-alt="홍보용 DID 화면(금융) 농협 스크린샷">
+        <article class="ed-card" id="dmu-15">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-15_did-nonghyup" data-lightbox-title="홍보용 DID 화면(금융)" data-lightbox-alt="홍보용 DID 화면(금융) 농협 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-15_did-nonghyup.webp" type="image/webp" />
               <img src="images/pc/dmu-15_did-nonghyup.webp" alt="홍보용 DID 화면(금융) 농협 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 15</span><span>홍보용 DID</span></div>
-            <h3 class="archive-card-title">홍보용 DID 화면(금융)</h3>
-            <p class="archive-card-client">납품처 · 농협</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 15</span>
+              <span>홍보용 DID</span>
+            </div>
+            <h3 class="ed-card-title">홍보용 DID 화면(금융)</h3>
+            <p class="ed-card-desc">납품처 · 농협</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-15_did-nonghyup" data-lightbox-title="홍보용 DID 화면(금융)" data-lightbox-alt="홍보용 DID 화면(금융) 농협 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 16 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-16_mts-guro-health-center" data-lightbox-title="병원 환자 대기용 MTS 통합화면" data-lightbox-alt="병원 환자 대기용 MTS 통합화면 구로보건소 등 스크린샷">
+        <article class="ed-card" id="dmu-16">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-16_mts-guro-health-center" data-lightbox-title="병원 환자 대기용 MTS 통합화면" data-lightbox-alt="병원 환자 대기용 MTS 통합화면 구로보건소 등 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-16_mts-guro-health-center.webp" type="image/webp" />
               <img src="images/pc/dmu-16_mts-guro-health-center.webp" alt="병원 환자 대기용 MTS 통합화면 구로보건소 등 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 16</span><span>병원 대기용 솔루션</span></div>
-            <h3 class="archive-card-title">병원 환자 대기용 MTS 통합화면</h3>
-            <p class="archive-card-client">납품처 · 구로보건소 등</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 16</span>
+              <span>병원 대기용 솔루션</span>
+            </div>
+            <h3 class="ed-card-title">병원 환자 대기용 MTS 통합화면</h3>
+            <p class="ed-card-desc">납품처 · 구로보건소 등</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-16_mts-guro-health-center" data-lightbox-title="병원 환자 대기용 MTS 통합화면" data-lightbox-alt="병원 환자 대기용 MTS 통합화면 구로보건소 등 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 17 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-17_bloodlab-asan-hospital" data-lightbox-title="채혈실 안내화면" data-lightbox-alt="채혈실 안내화면 아산병원 채혈실 스크린샷">
+        <article class="ed-card" id="dmu-17">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-17_bloodlab-asan-hospital" data-lightbox-title="채혈실 안내화면" data-lightbox-alt="채혈실 안내화면 아산병원 채혈실 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-17_bloodlab-asan-hospital.webp" type="image/webp" />
               <img src="images/pc/dmu-17_bloodlab-asan-hospital.webp" alt="채혈실 안내화면 아산병원 채혈실 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 17</span><span>병원 대기용 솔루션</span></div>
-            <h3 class="archive-card-title">채혈실 안내화면</h3>
-            <p class="archive-card-client">납품처 · 아산병원 채혈실</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 17</span>
+              <span>병원 대기용 솔루션</span>
+            </div>
+            <h3 class="ed-card-title">채혈실 안내화면</h3>
+            <p class="ed-card-desc">납품처 · 아산병원 채혈실</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-17_bloodlab-asan-hospital" data-lightbox-title="채혈실 안내화면" data-lightbox-alt="채혈실 안내화면 아산병원 채혈실 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
+
         <!-- DMU 18 -->
-        <article class="archive-card">
-          <button type="button" class="archive-thumb-btn" data-lightbox-file="dmu-18_tablet-consent-yangsan-pusan" data-lightbox-title="탁상용 태블릿 전자동의서" data-lightbox-alt="탁상용 태블릿 전자동의서 양산 부산대병원 등 스크린샷">
+        <article class="ed-card" id="dmu-18">
+          <button type="button" class="ed-thumb" data-lightbox-file="dmu-18_tablet-consent-yangsan-pusan" data-lightbox-title="탁상용 태블릿 전자동의서" data-lightbox-alt="탁상용 태블릿 전자동의서 양산 부산대병원 등 스크린샷">
             <picture>
               <source media="(max-width: 900px)" srcset="images/mobile/dmu-18_tablet-consent-yangsan-pusan.webp" type="image/webp" />
               <img src="images/pc/dmu-18_tablet-consent-yangsan-pusan.webp" alt="탁상용 태블릿 전자동의서 양산 부산대병원 등 스크린샷" loading="lazy" decoding="async" />
             </picture>
           </button>
-          <div class="archive-card-body">
-            <div class="archive-card-top"><span>DMU 18</span><span>기타 솔루션</span></div>
-            <h3 class="archive-card-title">탁상용 태블릿 전자동의서</h3>
-            <p class="archive-card-client">납품처 · 양산 부산대병원 등</p>
+          <div class="ed-card-body">
+            <div class="ed-card-meta">
+              <span>DMU 18</span>
+              <span>기타 솔루션</span>
+            </div>
+            <h3 class="ed-card-title">탁상용 태블릿 전자동의서</h3>
+            <p class="ed-card-desc">납품처 · 양산 부산대병원 등</p>
+            <div class="ed-card-action">
+              <button type="button" class="ed-btn" data-lightbox-file="dmu-18_tablet-consent-yangsan-pusan" data-lightbox-title="탁상용 태블릿 전자동의서" data-lightbox-alt="탁상용 태블릿 전자동의서 양산 부산대병원 등 스크린샷">아카이브 이미지 보기</button>
+            </div>
           </div>
         </article>
-      </div>
+        </div>
+      </section>
+
+
+      <!-- [하단 내비] -->
+      <nav class="ed-prevnext" aria-label="이전 및 다음 페이지 이동">
+        <a href="infothe.html" class="ed-pn-card is-prev">
+          <span class="ed-pn-label">PREVIOUS</span>
+          <span class="ed-pn-title">← 이전 회사 · 인포더</span>
+        </a>
+        <a href="index.html" class="ed-pn-card is-next">
+          <span class="ed-pn-label">NEXT</span>
+          <span class="ed-pn-title">메인으로 →</span>
+        </a>
+      </nav>
+
     </div>
   </main>
 
